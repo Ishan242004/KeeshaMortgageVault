@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Home | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <h1>KeeshaMortgageVault</h1>
+    <p class="lead">
+        Django project initialization is active. Templates, static assets, and application routing are loading correctly.
+    </p>
+    <div class="status-grid">
+        <div class="status-item">
+            <h2>Registered Modules</h2>
+            <ul class="module-list">
+                <li><code>apps.website</code> &mdash; Public website structure</li>
+                <li><code>apps.accounts</code> &mdash; Customer accounts &amp; auth foundation</li>
+                <li><code>apps.mortgages</code> &mdash; Mortgage options &amp; calculator module</li>
+                <li><code>apps.consultations</code> &mdash; Consultation &amp; appointment module</li>
+                <li><code>apps.documents</code> &mdash; Customer document upload module</li>
+                <li><code>apps.enquiries</code> &mdash; Customer enquiry management module</li>
+                <li><code>apps.dashboard</code> &mdash; Customer &amp; Admin dashboard foundation</li>
+            </ul>
+        </div>
+        <div class="status-item">
+            <h2>Foundation Checks</h2>
+            <ul class="module-list">
+                <li>Template inheritance via <code>templates/base.html</code></li>
+                <li>Static stylesheet via <code>static/css/style.css</code></li>
+                <li>SQLite database &amp; Django messages framework configured</li>
+                <li>Admin portal available at <a href="/admin/">/admin/</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
