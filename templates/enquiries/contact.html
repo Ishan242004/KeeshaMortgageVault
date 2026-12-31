@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Contact &amp; Enquiries | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Contact &amp; General Enquiries</h1>
+        <p class="page-subtitle">Ask about interest rates, eligibility criteria, required documents, or consultation availability.</p>
+    </div>
+</div>
+
+<div class="split-layout">
+    <section class="card">
+        <h2 class="card-title">Send an Enquiry</h2>
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=form %}
+            <button type="submit" class="btn btn-primary">Send Enquiry</button>
+        </form>
+    </section>
+
+    <aside class="form-stack">
+        <section class="card">
+            <h2 class="card-title">Other Ways We Can Help</h2>
+            <p style="color:var(--muted);">
+                Ready to move forward with a formal request or speak 1-on-1 with a mortgage specialist?
+            </p>
+            <div class="form-stack">
+                <a class="btn btn-navy btn-block" href="{% url 'mortgages:calculator' %}">Estimate Monthly EMI</a>
+                <a class="btn btn-outline btn-block" href="{% url 'consultations:list' %}">Book a Consultation</a>
+            </div>
+        </section>
+
+        {% if user.is_authenticated and recent_enquiries %}
+        <section class="card">
+            <h2 class="card-title">Your Recent Enquiries</h2>
+            <ul style="padding-left:1.1rem; margin:0;">
+                {% for item in recent_enquiries %}
+                    <li style="margin-bottom:0.5rem;">
+                        <strong>{{ item.subject }}</strong>
+                        <span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span>
+                        {% if item.admin_reply %}
+                            <br><small style="color:var(--muted);">Reply: {{ item.admin_reply }}</small>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}

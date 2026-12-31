@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ loan.name }} | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="loan-rate-pill num">{{ loan.get_category_display }} &bull; {{ loan.interest_rate }}% APR</span>
+        <h1 style="margin-top:0.5rem;">{{ loan.name }}</h1>
+        <p class="page-subtitle">{{ loan.short_description }}</p>
+    </div>
+    <div class="card-actions">
+        <a class="btn btn-primary" href="{% url 'mortgages:calculator' %}?loan={{ loan.slug }}">Calculate EMI</a>
+        <a class="btn btn-navy" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Submit Loan Request</a>
+    </div>
+</div>
+
+<div class="split-layout">
+    <div class="form-stack">
+        <section class="card">
+            <h2 class="card-title">Program Overview</h2>
+            <p>{{ loan.description }}</p>
+
+            <div class="loan-specs">
+                <div>
+                    <span class="loan-spec-label">Interest Rate (APR)</span>
+                    <span class="loan-spec-value num">{{ loan.interest_rate }}%</span>
+                </div>
+                <div>
+                    <span class="loan-spec-label">Processing Fee</span>
+                    <span class="loan-spec-value num">{{ loan.processing_fee_percent }}%</span>
+                </div>
+                <div>
+                    <span class="loan-spec-label">Minimum Amount</span>
+                    <span class="loan-spec-value num">${{ loan.min_amount|floatformat:2 }}</span>
+                </div>
+                <div>
+                    <span class="loan-spec-label">Maximum Amount</span>
+                    <span class="loan-spec-value num">${{ loan.max_amount|floatformat:2 }}</span>
+                </div>
+                <div>
+                    <span class="loan-spec-label">Minimum Tenure</span>
+                    <span class="loan-spec-value num">{{ loan.min_tenure_years }} years</span>
+                </div>
+                <div>
+                    <span class="loan-spec-label">Maximum Tenure</span>
+                    <span class="loan-spec-value num">{{ loan.max_tenure_years }} years</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Eligibility Criteria</h2>
+            <p style="margin:0;">{{ loan.eligibility_summary }}</p>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Required Supporting Documents</h2>
+            <p style="margin:0;">{{ loan.required_documents_summary }}</p>
+        </section>
+    </div>
+
+    <aside class="form-stack">
+        <section class="emi-highlight-box">
+            <p class="emi-highlight-label">
+                Sample Monthly EMI (${{ sample_emi.loan_amount|floatformat:0 }} for {{ sample_emi.tenure_years }} yrs @ {{ sample_emi.annual_interest_rate }}%)
+            </p>
+            <p class="emi-highlight-value num">${{ sample_emi.monthly_emi|floatformat:2 }}/mo</p>
+            <div class="emi-summary-row">
+                <div class="emi-summary-item">
+                    <span>Principal</span>
+                    <strong class="num">${{ sample_emi.loan_amount|floatformat:0 }}</strong>
+                </div>
+                <div class="emi-summary-item">
+                    <span>Total Interest</span>
+                    <strong class="num">${{ sample_emi.total_interest|floatformat:0 }}</strong>
+                </div>
+                <div class="emi-summary-item">
+                    <span>Total Payable</span>
+                    <strong class="num">${{ sample_emi.total_payable|floatformat:0 }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Next Steps</h2>
+            <p style="color:var(--muted);">Customize your exact loan amount and tenure, or speak with an advisor before requesting.</p>
+            <div class="form-stack">
+                <a class="btn btn-primary btn-block" href="{% url 'mortgages:calculator' %}?loan={{ loan.slug }}">Customize in EMI Calculator</a>
+                <a class="btn btn-navy btn-block" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Request This Loan</a>
+                <a class="btn btn-outline btn-block" href="{% url 'consultations:list' %}?loan={{ loan.slug }}">Book Consultation for This Plan</a>
+                <a class="btn btn-outline btn-block" href="{% url 'mortgages:list' %}">&larr; All Loan Options</a>
+            </div>
+        </section>
+    </aside>
+</div>
+{% endblock %}

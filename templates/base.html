@@ -11,8 +11,49 @@
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="{% url 'website:home' %}">KeeshaMortgageVault</a>
-            <span class="env-badge">Week 1 Foundation</span>
+            <a class="brand" href="{% url 'website:home' %}">
+                <span class="brand-mark" aria-hidden="true">K</span>
+                <span>KeeshaMortgageVault</span>
+            </a>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+            >
+                Menu
+            </button>
+
+            <nav id="primary-navigation" class="site-nav" data-site-nav aria-label="Primary navigation">
+                <a class="nav-link {% if request.resolver_match.view_name == 'website:home' %}active{% endif %}" href="{% url 'website:home' %}">Home</a>
+                <a class="nav-link {% if request.resolver_match.namespace == 'mortgages' and request.resolver_match.url_name != 'calculator' %}active{% endif %}" href="{% url 'mortgages:list' %}">Loan Options</a>
+                <a class="nav-link {% if request.resolver_match.view_name == 'mortgages:calculator' %}active{% endif %}" href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
+                <a class="nav-link {% if request.resolver_match.view_name == 'enquiries:contact' %}active{% endif %}" href="{% url 'enquiries:contact' %}">Contact</a>
+
+                {% if user.is_authenticated %}
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a class="nav-link {% if request.resolver_match.view_name == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
+                    <a class="nav-link {% if request.resolver_match.view_name == 'enquiries:loan_request' %}active{% endif %}" href="{% url 'enquiries:loan_request' %}">Loan Request</a>
+                    <a class="nav-link {% if request.resolver_match.namespace == 'documents' %}active{% endif %}" href="{% url 'documents:list' %}">Documents</a>
+                    <a class="nav-link {% if request.resolver_match.namespace == 'consultations' %}active{% endif %}" href="{% url 'consultations:list' %}">Consultations</a>
+                    <a class="nav-link {% if request.resolver_match.namespace == 'accounts' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a>
+                    {% if user.is_staff %}
+                        <a class="nav-link {% if 'staff' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_home' %}">Staff Portal</a>
+                    {% endif %}
+                    <form class="inline-form" method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+                    </form>
+                {% else %}
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <div class="nav-actions">
+                        <a class="btn btn-outline btn-sm" href="{% url 'accounts:login' %}">Sign In</a>
+                        <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Create Account</a>
+                    </div>
+                {% endif %}
+            </nav>
         </div>
     </header>
 
@@ -22,7 +63,8 @@
                 <ul class="messages" aria-live="polite">
                     {% for message in messages %}
                         <li class="message message-{{ message.tags|default:'info' }}">
-                            {{ message }}
+                            <span>{{ message }}</span>
+                            <button type="button" class="message-close" data-dismiss-message aria-label="Dismiss notification">&times;</button>
                         </li>
                     {% endfor %}
                 </ul>
@@ -34,10 +76,45 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; {% now "Y" %} KeeshaMortgageVault. Django Project Initialization.</p>
+            <div class="footer-grid">
+                <div>
+                    <h3>KeeshaMortgageVault</h3>
+                    <p>
+                        Clear mortgage options, interactive EMI calculations, guided loan requests,
+                        secure document uploads, and personalized advisor consultations.
+                    </p>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'mortgages:list' %}">Loan &amp; Mortgage Options</a></li>
+                        <li><a href="{% url 'mortgages:calculator' %}">EMI Calculator</a></li>
+                        <li><a href="{% url 'website:about' %}">How It Works</a></li>
+                        <li><a href="{% url 'enquiries:contact' %}">General Enquiries</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Customer Portal</h3>
+                    <ul class="footer-links">
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'dashboard:home' %}">My Dashboard</a></li>
+                            <li><a href="{% url 'enquiries:loan_request' %}">Submit Loan Request</a></li>
+                            <li><a href="{% url 'documents:list' %}">Upload Documents</a></li>
+                            <li><a href="{% url 'consultations:list' %}">Book Consultation</a></li>
+                        {% else %}
+                            <li><a href="{% url 'accounts:register' %}">Customer Registration</a></li>
+                            <li><a href="{% url 'accounts:login' %}">Customer Login</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; {% now "Y" %} KeeshaMortgageVault. Mortgage &amp; Loan Management Platform.
+            </div>
         </div>
     </footer>
 
+    <script src="{% static 'js/main.js' %}" defer></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

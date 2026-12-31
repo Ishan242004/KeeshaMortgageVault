@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Update Consultation | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="badge badge-{{ consultation.status }}">{{ consultation.get_status_display }}</span>
+        <h1 style="margin-top:0.5rem;">{{ consultation.topic }}</h1>
+        <p class="page-subtitle">Requested by {{ consultation.user.get_full_name|default:consultation.user.username }} ({{ consultation.user.email }})</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'dashboard:staff_consultations' %}">Back to Consultations</a>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="split-layout">
+    <section class="card">
+        <h2 class="card-title">Booking Details</h2>
+        <p><strong>Mode:</strong> {{ consultation.get_consultation_type_display }}</p>
+        <p><strong>Related Plan:</strong> {{ consultation.loan_option.name|default:"General Mortgage Advice" }}</p>
+        <p><strong>Preferred Date:</strong> {{ consultation.preferred_date|date:"M d, Y" }}</p>
+        <p><strong>Time Slot:</strong> {{ consultation.get_preferred_time_slot_display }}</p>
+        <p style="margin-bottom:0;"><strong>Customer Notes:</strong> {{ consultation.notes|default:"None" }}</p>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Confirm / Assign Advisor</h2>
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=form %}
+            <button type="submit" class="btn btn-primary">Save Consultation Update</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

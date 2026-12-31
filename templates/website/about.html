@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}About &amp; Services | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>About KeeshaMortgageVault</h1>
+        <p class="page-subtitle">
+            A structured mortgage and loan management platform built to make home financing clear, transparent, and trackable.
+        </p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2 class="card-title">What Customers Can Do</h2>
+        <ul>
+            <li>Review active home purchase, first-time buyer, refinance, equity, and commercial loan plans.</li>
+            <li>Estimate monthly EMIs, total interest, and yearly amortization schedules before committing.</li>
+            <li>Submit loan requests linked to specific mortgage products and track review status updates.</li>
+            <li>Upload supporting documents securely and monitor advisor verification notes.</li>
+            <li>Book 1-on-1 consultations (video, phone, or in-branch) and ask questions via enquiries.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Security &amp; Access Controls</h2>
+        <ul>
+            <li>Built on Django's session-backed authentication, CSRF protection, and role-based permissions.</li>
+            <li>Customer loan requests, saved calculations, consultations, and documents are isolated per user account.</li>
+            <li>Uploaded documents are served strictly through authenticated ownership checks &mdash; never public links.</li>
+            <li>Dedicated Staff Management Portal allows authorized advisors to review requests, documents, and bookings.</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}

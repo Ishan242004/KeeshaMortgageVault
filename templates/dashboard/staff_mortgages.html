@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Loan Options | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Loan &amp; Mortgage Options Management</h1>
+        <p class="page-subtitle">Create, update, feature, or deactivate published mortgage plans.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'dashboard:staff_mortgage_create' %}">+ Add Loan Option</a>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<section class="card">
+    {% if loans %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Loan Plan</th>
+                        <th>Category</th>
+                        <th>Rate</th>
+                        <th>Amount Range</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in loans %}
+                        <tr>
+                            <td><strong>{{ loan.name }}</strong>{% if loan.is_featured %} <span class="badge badge-confirmed">Featured</span>{% endif %}</td>
+                            <td>{{ loan.get_category_display }}</td>
+                            <td class="num">{{ loan.interest_rate }}%</td>
+                            <td class="num">${{ loan.min_amount|floatformat:0 }} &ndash; ${{ loan.max_amount|floatformat:0 }}</td>
+                            <td>
+                                {% if loan.is_active %}
+                                    <span class="badge badge-active">Active</span>
+                                {% else %}
+                                    <span class="badge badge-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td><a class="btn btn-outline btn-sm" href="{% url 'dashboard:staff_mortgage_edit' loan.pk %}">Edit</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No loan options added yet.</div>
+    {% endif %}
+</section>
+{% endblock %}

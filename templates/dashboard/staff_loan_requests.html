@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Loan Requests | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Loan Request Management</h1>
+        <p class="page-subtitle">Filter and update customer mortgage/loan requests.</p>
+    </div>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="filter-bar">
+    <div class="pill-group">
+        <a class="pill {% if not selected_status %}active{% endif %}" href="{% url 'dashboard:staff_loan_requests' %}">All</a>
+        {% for key, label in status_choices %}
+            <a class="pill {% if selected_status == key %}active{% endif %}" href="{% url 'dashboard:staff_loan_requests' %}?status={{ key }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="card">
+    {% if loan_requests %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Customer</th>
+                        <th>Loan Plan</th>
+                        <th>Amount</th>
+                        <th>Tenure</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in loan_requests %}
+                        <tr>
+                            <td><strong>{{ item.reference_code }}</strong></td>
+                            <td>{{ item.user.get_full_name|default:item.user.username }}</td>
+                            <td>{{ item.loan_option.name|default:"-" }}</td>
+                            <td class="num">${{ item.requested_amount|floatformat:2 }}</td>
+                            <td class="num">{{ item.preferred_tenure_years }} yrs</td>
+                            <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            <td><a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_loan_request_update' item.pk %}">Review &amp; Update</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No loan requests found for this filter.</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Customer Profile</h1>
+        <p class="page-subtitle">Keep your contact and income details updated to pre-fill future loan requests and consultations.</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Back to Dashboard</a>
+</div>
+
+<div class="split-layout">
+    <section class="card">
+        <h2 class="card-title">Account Summary</h2>
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Full Name:</strong> {{ request.user.get_full_name|default:"Not provided" }}</p>
+        <p><strong>Email:</strong> {{ request.user.email|default:"Not provided" }}</p>
+        <p><strong>Role:</strong> {% if request.user.is_staff %}Staff / Advisor{% else %}Customer{% endif %}</p>
+        <p style="margin-bottom:0;"><strong>Member Since:</strong> {{ request.user.date_joined|date:"M d, Y" }}</p>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Update Profile Information</h2>
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=user_form %}
+            {% include "includes/form_fields.html" with form=profile_form %}
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Document Review Queue | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Customer Document Review</h1>
+        <p class="page-subtitle">Inspect uploaded documents and verify or request re-uploads.</p>
+    </div>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="filter-bar">
+    <div class="pill-group">
+        <a class="pill {% if not selected_status %}active{% endif %}" href="{% url 'dashboard:staff_documents' %}">All</a>
+        {% for key, label in status_choices %}
+            <a class="pill {% if selected_status == key %}active{% endif %}" href="{% url 'dashboard:staff_documents' %}?status={{ key }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="card">
+    {% if documents %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Customer</th>
+                        <th>Type</th>
+                        <th>Loan Request</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                        <tr>
+                            <td><strong>{{ doc.title }}</strong><br><small style="color:var(--muted);">{{ doc.filename }}</small></td>
+                            <td>{{ doc.user.get_full_name|default:doc.user.username }}</td>
+                            <td>{{ doc.get_document_type_display }}</td>
+                            <td>{{ doc.loan_request.reference_code|default:"General" }}</td>
+                            <td><span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span></td>
+                            <td>
+                                <div class="card-actions">
+                                    <a class="btn btn-outline btn-sm" href="{% url 'documents:download' doc.pk %}">Download</a>
+                                    <a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_document_review' doc.pk %}">Review</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No customer documents match this status filter.</div>
+    {% endif %}
+</section>
+{% endblock %}

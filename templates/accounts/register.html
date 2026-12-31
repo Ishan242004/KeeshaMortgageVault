@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="page-header">
+        <div>
+            <h1>Create Customer Account</h1>
+            <p class="page-subtitle">Register once to save EMI calculations, submit loan requests, upload documents, and book consultations.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=form %}
+            <button type="submit" class="btn btn-primary btn-block">Create Customer Account</button>
+        </form>
+        <p style="margin:1rem 0 0; text-align:center; color:var(--muted);">
+            Already registered? <a href="{% url 'accounts:login' %}">Sign in here</a>.
+        </p>
+    </section>
+</div>
+{% endblock %}

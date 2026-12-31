@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Inspect Document | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span>
+        <h1 style="margin-top:0.5rem;">{{ doc.title }}</h1>
+        <p class="page-subtitle">Uploaded by {{ doc.user.get_full_name|default:doc.user.username }} on {{ doc.uploaded_at|date:"M d, Y H:i" }}</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'dashboard:staff_documents' %}">Back to Documents</a>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="split-layout">
+    <section class="card">
+        <h2 class="card-title">Document Metadata</h2>
+        <p><strong>Document Type:</strong> {{ doc.get_document_type_display }}</p>
+        <p><strong>Filename:</strong> <code>{{ doc.filename }}</code></p>
+        <p><strong>Linked Loan Request:</strong> {{ doc.loan_request.reference_code|default:"General Profile Document" }}</p>
+        <p><strong>Customer Notes:</strong> {{ doc.notes|default:"None" }}</p>
+        {% if doc.reviewed_by %}
+            <p><strong>Last Reviewed By:</strong> {{ doc.reviewed_by.username }} ({{ doc.reviewed_at|date:"M d, Y H:i" }})</p>
+        {% endif %}
+        <a class="btn btn-navy" href="{% url 'documents:download' doc.pk %}">Download File for Inspection</a>
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Record Review Decision</h2>
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=form %}
+            <button type="submit" class="btn btn-primary">Save Document Status</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

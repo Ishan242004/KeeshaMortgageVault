@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
+        <p class="page-subtitle">Track your loan requests, uploaded documents, consultations, saved EMI calculations, and enquiries.</p>
+    </div>
+    <div class="card-actions">
+        {% if request.user.is_staff %}
+            <a class="btn btn-navy" href="{% url 'dashboard:staff_home' %}">Open Staff Portal</a>
+        {% endif %}
+        <a class="btn btn-primary" href="{% url 'enquiries:loan_request' %}">New Loan Request</a>
+        <a class="btn btn-outline" href="{% url 'documents:list' %}">Upload Document</a>
+        <a class="btn btn-outline" href="{% url 'consultations:list' %}">Book Consultation</a>
+    </div>
+</div>
+
+<section class="grid-4">
+    <div class="kpi-card">
+        <p class="kpi-label">Loan Requests</p>
+        <p class="kpi-value num">{{ stats.loan_requests_count }}</p>
+        <p class="kpi-sub">{{ stats.pre_approved_count }} pre-approved</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Uploaded Documents</p>
+        <p class="kpi-value num">{{ stats.documents_count }}</p>
+        <p class="kpi-sub">{{ stats.verified_documents_count }} verified</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Consultations</p>
+        <p class="kpi-value num">{{ stats.consultations_count }}</p>
+        <p class="kpi-sub">{{ stats.upcoming_consultations_count }} upcoming</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Saved EMI Plans</p>
+        <p class="kpi-value num">{{ stats.saved_emis_count }}</p>
+        <p class="kpi-sub">{{ stats.enquiries_count }} tracked enquiries</p>
+    </div>
+</section>
+
+<div class="grid-2 section-block">
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Loan Requests</h2>
+            <a href="{% url 'enquiries:my_requests' %}">View All</a>
+        </div>
+        {% if loan_requests %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ref</th>
+                            <th>Plan</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in loan_requests %}
+                            <tr>
+                                <td><a href="{% url 'enquiries:loan_request_detail' item.pk %}"><strong>{{ item.reference_code }}</strong></a></td>
+                                <td>{{ item.loan_option.name|default:"-" }}</td>
+                                <td class="num">${{ item.requested_amount|floatformat:0 }}</td>
+                                <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No loan requests yet. <a href="{% url 'enquiries:loan_request' %}">Submit one</a>.</div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Uploaded Documents</h2>
+            <a href="{% url 'documents:list' %}">Manage Vault</a>
+        </div>
+        {% if documents %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>File</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in documents %}
+                            <tr>
+                                <td><strong>{{ doc.title }}</strong></td>
+                                <td>{{ doc.get_document_type_display }}</td>
+                                <td><span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span></td>
+                                <td><a href="{% url 'documents:download' doc.pk %}">Download</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No documents uploaded yet. <a href="{% url 'documents:list' %}">Upload now</a>.</div>
+        {% endif %}
+    </section>
+</div>
+
+<div class="grid-2 section-block">
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Upcoming Consultations</h2>
+            <a href="{% url 'consultations:list' %}">Manage</a>
+        </div>
+        {% if consultations %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Date</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in consultations %}
+                            <tr>
+                                <td><strong>{{ item.topic }}</strong></td>
+                                <td class="num">{{ item.preferred_date|date:"M d, Y" }}</td>
+                                <td>{{ item.get_consultation_type_display }}</td>
+                                <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No consultations scheduled. <a href="{% url 'consultations:list' %}">Book a session</a>.</div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Saved EMI Calculations</h2>
+            <a href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
+        </div>
+        {% if emi_calculations %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Amount</th>
+                            <th>Tenure</th>
+                            <th>Monthly EMI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for calc in emi_calculations %}
+                            <tr>
+                                <td>{{ calc.loan_option.name|default:"Custom" }}</td>
+                                <td class="num">${{ calc.loan_amount|floatformat:0 }}</td>
+                                <td class="num">{{ calc.tenure_years }} yrs</td>
+                                <td class="num"><strong>${{ calc.monthly_emi|floatformat:2 }}</strong></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No saved calculations yet. <a href="{% url 'mortgages:calculator' %}">Try the calculator</a>.</div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

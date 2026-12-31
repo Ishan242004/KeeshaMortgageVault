@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}EMI Calculator | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Mortgage EMI Calculator</h1>
+        <p class="page-subtitle">Estimate your monthly EMI, total interest, and yearly repayment breakdown. Sign in to save calculations.</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
+</div>
+
+{{ loan_presets|json_script:"loan-presets" }}
+
+<div class="split-layout" data-emi-calculator>
+    <section class="card">
+        <h2 class="card-title">Loan Parameters</h2>
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <ul class="non-field-errors">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <div class="field-group">
+                <label for="{{ form.loan_option.id_for_label }}">Select Loan Product (Optional)</label>
+                {{ form.loan_option }}
+                {% if form.loan_option.errors %}
+                    <ul class="field-errors">{% for e in form.loan_option.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="field-group">
+                <div class="range-row">
+                    <label for="{{ form.loan_amount.id_for_label }}">Loan Amount ($)</label>
+                </div>
+                {{ form.loan_amount }}
+                <input class="range-slider" type="range" min="10000" max="2000000" step="5000" data-slider-for="amount" aria-label="Loan amount slider">
+                {% if form.loan_amount.errors %}
+                    <ul class="field-errors">{% for e in form.loan_amount.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.annual_interest_rate.id_for_label }}">Annual Interest Rate (%)</label>
+                {{ form.annual_interest_rate }}
+                <input class="range-slider" type="range" min="1" max="20" step="0.05" data-slider-for="rate" aria-label="Interest rate slider">
+                {% if form.annual_interest_rate.errors %}
+                    <ul class="field-errors">{% for e in form.annual_interest_rate.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.tenure_years.id_for_label }}">Loan Tenure (Years)</label>
+                {{ form.tenure_years }}
+                <input class="range-slider" type="range" min="1" max="40" step="1" data-slider-for="tenure" aria-label="Loan tenure slider">
+                {% if form.tenure_years.errors %}
+                    <ul class="field-errors">{% for e in form.tenure_years.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+
+            <div class="card-actions">
+                <button type="submit" name="action" value="calculate" class="btn btn-navy">Generate Full Schedule</button>
+                <button type="submit" name="action" value="save" class="btn btn-primary">
+                    {% if user.is_authenticated %}Save Calculation{% else %}Sign In to Save{% endif %}
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <div class="form-stack">
+        <section class="emi-highlight-box" aria-live="polite">
+            <p class="emi-highlight-label">Estimated Monthly EMI</p>
+            <p class="emi-highlight-value num" data-emi-output="monthly">
+                ${{ breakdown.monthly_emi|default:"0.00"|floatformat:2 }}
+            </p>
+            <div class="emi-summary-row">
+                <div class="emi-summary-item">
+                    <span>Principal Amount</span>
+                    <strong class="num" data-emi-output="principal">${{ breakdown.loan_amount|default:"0.00"|floatformat:2 }}</strong>
+                </div>
+                <div class="emi-summary-item">
+                    <span>Total Interest</span>
+                    <strong class="num" data-emi-output="interest">${{ breakdown.total_interest|default:"0.00"|floatformat:2 }}</strong>
+                </div>
+                <div class="emi-summary-item">
+                    <span>Total Payable</span>
+                    <strong class="num" data-emi-output="total">${{ breakdown.total_payable|default:"0.00"|floatformat:2 }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Principal vs. Interest Breakdown</h2>
+            <div class="split-bar" aria-hidden="true">
+                <div class="split-bar-principal" data-bar="principal" style="width: {{ breakdown.principal_percentage|default:70 }}%;"></div>
+                <div class="split-bar-interest" data-bar="interest" style="width: {{ breakdown.interest_percentage|default:30 }}%;"></div>
+            </div>
+            <div class="legend-row">
+                <span data-emi-output="principal-pct">{{ breakdown.principal_percentage|default:"70.0" }}% Principal</span>
+                <span data-emi-output="interest-pct">{{ breakdown.interest_percentage|default:"30.0" }}% Interest</span>
+            </div>
+            <div class="card-actions" style="margin-top:1.1rem;">
+                <a class="btn btn-primary" data-apply-link data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">
+                    Submit Loan Request With These Terms
+                </a>
+                <a class="btn btn-outline" href="{% url 'consultations:list' %}">Discuss With Advisor</a>
+            </div>
+        </section>
+    </div>
+</div>
+
+{% if breakdown and breakdown.yearly_schedule %}
+<section class="section-block card">
+    <h2 class="card-title">Yearly Amortization Schedule</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Principal Paid</th>
+                    <th>Interest Paid</th>
+                    <th>Ending Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in breakdown.yearly_schedule %}
+                    <tr>
+                        <td class="num">Year {{ row.year }}</td>
+                        <td class="num">${{ row.principal_paid|floatformat:2 }}</td>
+                        <td class="num">${{ row.interest_paid|floatformat:2 }}</td>
+                        <td class="num">${{ row.ending_balance|floatformat:2 }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+{% if user.is_authenticated %}
+<section class="section-block card">
+    <h2 class="card-title">Your Saved EMI Calculations</h2>
+    {% if saved_calculations %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Loan Product</th>
+                        <th>Amount</th>
+                        <th>Rate</th>
+                        <th>Tenure</th>
+                        <th>Monthly EMI</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in saved_calculations %}
+                        <tr>
+                            <td>{{ item.loan_option.name|default:"Custom Calculation" }}</td>
+                            <td class="num">${{ item.loan_amount|floatformat:2 }}</td>
+                            <td class="num">{{ item.annual_interest_rate }}%</td>
+                            <td class="num">{{ item.tenure_years }} yrs</td>
+                            <td class="num"><strong>${{ item.monthly_emi|floatformat:2 }}</strong></td>
+                            <td>
+                                <div class="card-actions">
+                                    <a class="btn btn-outline btn-sm" href="{% url 'enquiries:loan_request' %}?{% if item.loan_option %}loan={{ item.loan_option.slug }}&{% endif %}amount={{ item.loan_amount }}&tenure={{ item.tenure_years }}">Apply</a>
+                                    <form class="inline-form" method="post" action="{% url 'mortgages:delete_calculation' item.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No saved calculations yet. Click "Save Calculation" above to store one.</div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

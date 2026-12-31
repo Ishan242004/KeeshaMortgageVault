@@ -1,0 +1,10 @@
+<nav class="staff-nav" aria-label="Staff management navigation">
+    <a class="nav-link {% if request.resolver_match.view_name == 'dashboard:staff_home' %}active{% endif %}" href="{% url 'dashboard:staff_home' %}">Overview</a>
+    <a class="nav-link {% if request.resolver_match.view_name == 'dashboard:staff_customers' %}active{% endif %}" href="{% url 'dashboard:staff_customers' %}">Customers</a>
+    <a class="nav-link {% if 'loan_request' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_loan_requests' %}">Loan Requests</a>
+    <a class="nav-link {% if 'document' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_documents' %}">Documents</a>
+    <a class="nav-link {% if 'consultation' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_consultations' %}">Consultations</a>
+    <a class="nav-link {% if 'enquir' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_enquiries' %}">Enquiries</a>
+    <a class="nav-link {% if 'mortgage' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_mortgages' %}">Loan Options</a>
+    <a class="nav-link" href="/admin/">Django Admin</a>
+</nav>

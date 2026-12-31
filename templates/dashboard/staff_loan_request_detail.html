@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Review {{ loan_request.reference_code }} | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="badge badge-{{ loan_request.status }}">{{ loan_request.get_status_display }}</span>
+        <h1 style="margin-top:0.5rem;">Review Loan Request {{ loan_request.reference_code }}</h1>
+        <p class="page-subtitle">Customer: {{ loan_request.user.get_full_name|default:loan_request.user.username }} ({{ loan_request.user.email }})</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'dashboard:staff_loan_requests' %}">Back to Loan Requests</a>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="split-layout">
+    <section class="card">
+        <h2 class="card-title">Applicant Submission</h2>
+        <p><strong>Loan Product:</strong> {{ loan_request.loan_option.name|default:"-" }}</p>
+        <p><strong>Requested Amount:</strong> <span class="num">${{ loan_request.requested_amount|floatformat:2 }}</span></p>
+        <p><strong>Preferred Tenure:</strong> <span class="num">{{ loan_request.preferred_tenure_years }} years</span></p>
+        <p><strong>Monthly Income:</strong> <span class="num">${{ loan_request.monthly_income|floatformat:2 }}</span></p>
+        <p><strong>Employment:</strong> {{ loan_request.get_employment_status_display }}</p>
+        <p><strong>Property Location:</strong> {{ loan_request.property_location }}</p>
+        {% if loan_request.property_value %}
+            <p><strong>Property Value:</strong> <span class="num">${{ loan_request.property_value|floatformat:2 }}</span></p>
+        {% endif %}
+        <p><strong>Customer Notes:</strong> {{ loan_request.notes|default:"None" }}</p>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
+        <h3 class="card-title">Linked Documents ({{ documents|length }})</h3>
+        {% if documents %}
+            <ul>
+                {% for doc in documents %}
+                    <li>
+                        <strong>{{ doc.title }}</strong> &mdash; <span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span>
+                        <a href="{% url 'documents:download' doc.pk %}">Download</a> |
+                        <a href="{% url 'dashboard:staff_document_review' doc.pk %}">Review</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color:var(--muted); margin-bottom:0;">No documents attached.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2 class="card-title">Update Status &amp; Staff Remarks</h2>
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" with form=form %}
+            <button type="submit" class="btn btn-primary">Save Review Decision</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Management Portal | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Staff &amp; Admin Management Portal</h1>
+        <p class="page-subtitle">Review customer loan requests, verify documents, manage consultations, reply to enquiries, and maintain loan plans.</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Customer View</a>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<section class="grid-4">
+    <div class="kpi-card">
+        <p class="kpi-label">Registered Customers</p>
+        <p class="kpi-value num">{{ stats.customers_count }}</p>
+        <p class="kpi-sub"><a href="{% url 'dashboard:staff_customers' %}">View customers</a></p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Pending Loan Requests</p>
+        <p class="kpi-value num">{{ stats.pending_loan_requests }}</p>
+        <p class="kpi-sub">{{ stats.total_loan_requests }} total requests</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Pending Document Reviews</p>
+        <p class="kpi-value num">{{ stats.pending_documents }}</p>
+        <p class="kpi-sub"><a href="{% url 'dashboard:staff_documents' %}?status=pending">Review queue</a></p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Pending Consultations &amp; Enquiries</p>
+        <p class="kpi-value num">{{ stats.pending_consultations }} / {{ stats.open_enquiries }}</p>
+        <p class="kpi-sub">{{ stats.active_loans }} active loan products</p>
+    </div>
+</section>
+
+<div class="grid-2 section-block">
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Loan Requests</h2>
+            <a href="{% url 'dashboard:staff_loan_requests' %}">Manage All</a>
+        </div>
+        {% if recent_loan_requests %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recent_loan_requests %}
+                            <tr>
+                                <td><strong>{{ item.reference_code }}</strong></td>
+                                <td>{{ item.user.get_full_name|default:item.user.username }}</td>
+                                <td class="num">${{ item.requested_amount|floatformat:0 }}</td>
+                                <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                                <td><a class="btn btn-outline btn-sm" href="{% url 'dashboard:staff_loan_request_update' item.pk %}">Review</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No loan requests submitted yet.</div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Document Uploads</h2>
+            <a href="{% url 'dashboard:staff_documents' %}">Review All</a>
+        </div>
+        {% if recent_documents %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Document</th><th>Customer</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in recent_documents %}
+                            <tr>
+                                <td><strong>{{ doc.title }}</strong></td>
+                                <td>{{ doc.user.username }}</td>
+                                <td><span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span></td>
+                                <td><a class="btn btn-outline btn-sm" href="{% url 'dashboard:staff_document_review' doc.pk %}">Inspect</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No documents uploaded yet.</div>
+        {% endif %}
+    </section>
+</div>
+
+<div class="grid-2 section-block">
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Consultations</h2>
+            <a href="{% url 'dashboard:staff_consultations' %}">Manage All</a>
+        </div>
+        {% if recent_consultations %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Topic</th><th>Customer</th><th>Date</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for c in recent_consultations %}
+                            <tr>
+                                <td>{{ c.topic }}</td>
+                                <td>{{ c.user.username }}</td>
+                                <td class="num">{{ c.preferred_date|date:"M d, Y" }}</td>
+                                <td><span class="badge badge-{{ c.status }}">{{ c.get_status_display }}</span></td>
+                                <td><a class="btn btn-outline btn-sm" href="{% url 'dashboard:staff_consultation_update' c.pk %}">Update</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No consultations booked yet.</div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2 class="card-title">Recent Enquiries</h2>
+            <a href="{% url 'dashboard:staff_enquiries' %}">Manage All</a>
+        </div>
+        {% if recent_enquiries %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Subject</th><th>From</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for e in recent_enquiries %}
+                            <tr>
+                                <td>{{ e.subject }}</td>
+                                <td>{{ e.name }}</td>
+                                <td><span class="badge badge-{{ e.status }}">{{ e.get_status_display }}</span></td>
+                                <td><a class="btn btn-outline btn-sm" href="{% url 'dashboard:staff_enquiry_update' e.pk %}">Reply</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No enquiries received yet.</div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

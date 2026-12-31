@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Management | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Customer Management</h1>
+        <p class="page-subtitle">Search registered customers and view their loan request, document, and consultation activity.</p>
+    </div>
+    <form class="search-form" method="get">
+        <input class="search-input" type="search" name="q" value="{{ search_query }}" placeholder="Search customers...">
+        <button type="submit" class="btn btn-navy btn-sm">Search</button>
+    </form>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<section class="card">
+    {% if customers %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email &amp; Phone</th>
+                        <th>City</th>
+                        <th>Loan Requests</th>
+                        <th>Documents</th>
+                        <th>Consultations</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cust in customers %}
+                        <tr>
+                            <td><strong>{{ cust.get_full_name|default:cust.username }}</strong><br><small style="color:var(--muted);">@{{ cust.username }}</small></td>
+                            <td>{{ cust.email|default:"-" }}<br><small>{{ cust.profile.phone|default:"-" }}</small></td>
+                            <td>{{ cust.profile.city|default:"-" }}</td>
+                            <td class="num">{{ cust.loan_request_count }}</td>
+                            <td class="num">{{ cust.document_count }}</td>
+                            <td class="num">{{ cust.consultation_count }}</td>
+                            <td>{{ cust.date_joined|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No customers matched your query.</div>
+    {% endif %}
+</section>
+{% endblock %}

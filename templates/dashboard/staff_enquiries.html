@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Enquiry Management | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Enquiry Management</h1>
+        <p class="page-subtitle">Respond to visitor and customer mortgage enquiries.</p>
+    </div>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="filter-bar">
+    <div class="pill-group">
+        <a class="pill {% if not selected_status %}active{% endif %}" href="{% url 'dashboard:staff_enquiries' %}">All</a>
+        {% for key, label in status_choices %}
+            <a class="pill {% if selected_status == key %}active{% endif %}" href="{% url 'dashboard:staff_enquiries' %}?status={{ key }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="card">
+    {% if enquiries %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Sender</th>
+                        <th>Status</th>
+                        <th>Received</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in enquiries %}
+                        <tr>
+                            <td><strong>{{ item.subject }}</strong></td>
+                            <td>{{ item.name }}<br><small style="color:var(--muted);">{{ item.email }}</small></td>
+                            <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            <td>{{ item.created_at|date:"M d, Y" }}</td>
+                            <td><a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_enquiry_update' item.pk %}">Reply</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No enquiries match this filter.</div>
+    {% endif %}
+</section>
+{% endblock %}

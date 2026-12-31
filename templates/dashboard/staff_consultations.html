@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Consultation Management | Staff Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Consultation Management</h1>
+        <p class="page-subtitle">Confirm bookings, assign mortgage advisors, and add scheduling notes.</p>
+    </div>
+</div>
+
+{% include "dashboard/_staff_nav.html" %}
+
+<div class="filter-bar">
+    <div class="pill-group">
+        <a class="pill {% if not selected_status %}active{% endif %}" href="{% url 'dashboard:staff_consultations' %}">All</a>
+        {% for key, label in status_choices %}
+            <a class="pill {% if selected_status == key %}active{% endif %}" href="{% url 'dashboard:staff_consultations' %}?status={{ key }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="card">
+    {% if consultations %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Customer</th>
+                        <th>Mode</th>
+                        <th>Date &amp; Slot</th>
+                        <th>Advisor</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in consultations %}
+                        <tr>
+                            <td><strong>{{ item.topic }}</strong></td>
+                            <td>{{ item.user.get_full_name|default:item.user.username }}</td>
+                            <td>{{ item.get_consultation_type_display }}</td>
+                            <td class="num">{{ item.preferred_date|date:"M d, Y" }}<br><small>{{ item.get_preferred_time_slot_display }}</small></td>
+                            <td>{{ item.assigned_advisor.username|default:"Unassigned" }}</td>
+                            <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            <td><a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_consultation_update' item.pk %}">Manage</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No consultations match this filter.</div>
+    {% endif %}
+</section>
+{% endblock %}

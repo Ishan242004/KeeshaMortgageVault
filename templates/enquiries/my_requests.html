@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}My Loan Requests &amp; Enquiries | KeeshaMortgageVault{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>My Loan Requests &amp; Enquiries</h1>
+        <p class="page-subtitle">Track the status of your submitted loan requests and advisor responses to your enquiries.</p>
+    </div>
+    <div class="card-actions">
+        <a class="btn btn-primary" href="{% url 'enquiries:loan_request' %}">New Loan Request</a>
+        <a class="btn btn-outline" href="{% url 'enquiries:contact' %}">New Enquiry</a>
+    </div>
+</div>
+
+<section class="card">
+    <h2 class="card-title">Submitted Loan Requests</h2>
+    {% if loan_requests %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Loan Plan</th>
+                        <th>Amount</th>
+                        <th>Tenure</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in loan_requests %}
+                        <tr>
+                            <td><strong>{{ item.reference_code }}</strong></td>
+                            <td>{{ item.loan_option.name|default:"-" }}</td>
+                            <td class="num">${{ item.requested_amount|floatformat:2 }}</td>
+                            <td class="num">{{ item.preferred_tenure_years }} yrs</td>
+                            <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                            <td>{{ item.created_at|date:"M d, Y" }}</td>
+                            <td><a class="btn btn-outline btn-sm" href="{% url 'enquiries:loan_request_detail' item.pk %}">View</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">You have not submitted any loan requests yet.</div>
+    {% endif %}
+</section>
+
+<section class="section-block card">
+    <h2 class="card-title">Your Enquiries</h2>
+    {% if enquiries %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Advisor Reply</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enq in enquiries %}
+                        <tr>
+                            <td><strong>{{ enq.subject }}</strong><br><small style="color:var(--muted);">{{ enq.message|truncatewords:14 }}</small></td>
+                            <td><span class="badge badge-{{ enq.status }}">{{ enq.get_status_display }}</span></td>
+                            <td>{{ enq.admin_reply|default:"Awaiting response" }}</td>
+                            <td>{{ enq.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">No enquiries submitted from your account yet.</div>
+    {% endif %}
+</section>
+{% endblock %}
