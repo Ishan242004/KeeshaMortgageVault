@@ -12,7 +12,13 @@
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="{% url 'website:home' %}">
-                <span class="brand-mark" aria-hidden="true">K</span>
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                        <path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6" />
+                    </svg>
+                </span>
                 <span>KeeshaMortgageVault</span>
             </a>
 
@@ -23,36 +29,60 @@
                 aria-expanded="false"
                 aria-controls="primary-navigation"
             >
-                Menu
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <span>Menu</span>
             </button>
 
             <nav id="primary-navigation" class="site-nav" data-site-nav aria-label="Primary navigation">
-                <a class="nav-link {% if request.resolver_match.view_name == 'website:home' %}active{% endif %}" href="{% url 'website:home' %}">Home</a>
-                <a class="nav-link {% if request.resolver_match.namespace == 'mortgages' and request.resolver_match.url_name != 'calculator' %}active{% endif %}" href="{% url 'mortgages:list' %}">Loan Options</a>
-                <a class="nav-link {% if request.resolver_match.view_name == 'mortgages:calculator' %}active{% endif %}" href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
-                <a class="nav-link {% if request.resolver_match.view_name == 'enquiries:contact' %}active{% endif %}" href="{% url 'enquiries:contact' %}">Contact</a>
+                <div class="nav-links">
+                    <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'website:home' %}active{% endif %}" href="{% url 'website:home' %}">Home</a>
+                    <a class="nav-link {% if request.resolver_match and request.resolver_match.namespace == 'mortgages' and request.resolver_match.url_name != 'calculator' %}active{% endif %}" href="{% url 'mortgages:list' %}">Loan Options</a>
+                    <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'mortgages:calculator' %}active{% endif %}" href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
+                    <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'website:about' %}active{% endif %}" href="{% url 'website:about' %}">About</a>
+                    <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'enquiries:contact' %}active{% endif %}" href="{% url 'enquiries:contact' %}">Contact</a>
+                </div>
 
-                {% if user.is_authenticated %}
-                    <span class="nav-divider" aria-hidden="true"></span>
-                    <a class="nav-link {% if request.resolver_match.view_name == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
-                    <a class="nav-link {% if request.resolver_match.view_name == 'enquiries:loan_request' %}active{% endif %}" href="{% url 'enquiries:loan_request' %}">Loan Request</a>
-                    <a class="nav-link {% if request.resolver_match.namespace == 'documents' %}active{% endif %}" href="{% url 'documents:list' %}">Documents</a>
-                    <a class="nav-link {% if request.resolver_match.namespace == 'consultations' %}active{% endif %}" href="{% url 'consultations:list' %}">Consultations</a>
-                    <a class="nav-link {% if request.resolver_match.namespace == 'accounts' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a>
-                    {% if user.is_staff %}
-                        <a class="nav-link {% if 'staff' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:staff_home' %}">Staff Portal</a>
-                    {% endif %}
-                    <form class="inline-form" method="post" action="{% url 'accounts:logout' %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-outline btn-sm">Logout</button>
-                    </form>
-                {% else %}
-                    <span class="nav-divider" aria-hidden="true"></span>
-                    <div class="nav-actions">
+                <div class="nav-actions">
+                    {% if user.is_authenticated %}
+                        <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
+                        <a class="nav-link {% if request.resolver_match and request.resolver_match.view_name == 'enquiries:loan_request' %}active{% endif %}" href="{% url 'enquiries:loan_request' %}">Apply</a>
+                        <a class="nav-link {% if request.resolver_match and request.resolver_match.namespace == 'documents' %}active{% endif %}" href="{% url 'documents:list' %}">Documents</a>
+                        <a class="nav-link {% if request.resolver_match and request.resolver_match.namespace == 'consultations' %}active{% endif %}" href="{% url 'consultations:list' %}">Consultations</a>
+
+                        <details class="account-menu" data-account-menu>
+                            <summary class="account-trigger">
+                                <span class="avatar-chip" aria-hidden="true">
+                                    {{ user.first_name|default:user.username|slice:":1" }}
+                                </span>
+                                <span>{{ user.first_name|default:user.username }}</span>
+                                <svg class="icon" style="width:1rem; height:1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </summary>
+                            <div class="account-dropdown">
+                                <div class="dropdown-header">
+                                    <strong>{{ user.get_full_name|default:user.username }}</strong>
+                                    <span>{% if user.is_staff %}Staff Advisor{% else %}Customer Account{% endif %}</span>
+                                </div>
+                                <a class="dropdown-item" href="{% url 'dashboard:home' %}">Customer Dashboard</a>
+                                <a class="dropdown-item" href="{% url 'accounts:profile' %}">My Profile</a>
+                                <a class="dropdown-item" href="{% url 'enquiries:my_requests' %}">My Loan Requests &amp; Enquiries</a>
+                                {% if user.is_staff %}
+                                    <a class="dropdown-item" href="{% url 'dashboard:staff_home' %}">Staff Management Portal</a>
+                                {% endif %}
+                                <form method="post" action="{% url 'accounts:logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item dropdown-item-danger">Sign Out</button>
+                                </form>
+                            </div>
+                        </details>
+                    {% else %}
                         <a class="btn btn-outline btn-sm" href="{% url 'accounts:login' %}">Sign In</a>
-                        <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Create Account</a>
-                    </div>
-                {% endif %}
+                        <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Get Started</a>
+                    {% endif %}
+                </div>
             </nav>
         </div>
     </header>
@@ -79,18 +109,18 @@
             <div class="footer-grid">
                 <div>
                     <h3>KeeshaMortgageVault</h3>
-                    <p>
-                        Clear mortgage options, interactive EMI calculations, guided loan requests,
-                        secure document uploads, and personalized advisor consultations.
+                    <p style="max-width:26rem;">
+                        Transparent mortgage plans, instant EMI planning, streamlined loan requests,
+                        protected document uploads, and personalized advisor consultations.
                     </p>
                 </div>
                 <div>
                     <h3>Explore</h3>
                     <ul class="footer-links">
                         <li><a href="{% url 'mortgages:list' %}">Loan &amp; Mortgage Options</a></li>
-                        <li><a href="{% url 'mortgages:calculator' %}">EMI Calculator</a></li>
-                        <li><a href="{% url 'website:about' %}">How It Works</a></li>
-                        <li><a href="{% url 'enquiries:contact' %}">General Enquiries</a></li>
+                        <li><a href="{% url 'mortgages:calculator' %}">Interactive EMI Calculator</a></li>
+                        <li><a href="{% url 'website:about' %}">About &amp; Security</a></li>
+                        <li><a href="{% url 'enquiries:contact' %}">Contact &amp; Enquiries</a></li>
                     </ul>
                 </div>
                 <div>
@@ -99,17 +129,18 @@
                         {% if user.is_authenticated %}
                             <li><a href="{% url 'dashboard:home' %}">My Dashboard</a></li>
                             <li><a href="{% url 'enquiries:loan_request' %}">Submit Loan Request</a></li>
-                            <li><a href="{% url 'documents:list' %}">Upload Documents</a></li>
+                            <li><a href="{% url 'documents:list' %}">Document Vault</a></li>
                             <li><a href="{% url 'consultations:list' %}">Book Consultation</a></li>
                         {% else %}
-                            <li><a href="{% url 'accounts:register' %}">Customer Registration</a></li>
-                            <li><a href="{% url 'accounts:login' %}">Customer Login</a></li>
+                            <li><a href="{% url 'accounts:register' %}">Create Customer Account</a></li>
+                            <li><a href="{% url 'accounts:login' %}">Sign In</a></li>
                         {% endif %}
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; {% now "Y" %} KeeshaMortgageVault. Mortgage &amp; Loan Management Platform.
+                <span>&copy; {% now "Y" %} KeeshaMortgageVault. Mortgage &amp; Loan Management Platform.</span>
+                <span>Protected Session &amp; Document Architecture</span>
             </div>
         </div>
     </footer>

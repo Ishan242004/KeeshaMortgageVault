@@ -6,7 +6,7 @@
 <div class="page-header">
     <div>
         <h1>Mortgage EMI Calculator</h1>
-        <p class="page-subtitle">Estimate your monthly EMI, total interest, and yearly repayment breakdown. Sign in to save calculations.</p>
+        <p class="page-subtitle">Estimate your monthly EMI, principal-to-interest ratio, and yearly amortization schedule.</p>
     </div>
     <a class="btn btn-outline" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
 </div>
@@ -36,9 +36,7 @@
             </div>
 
             <div class="field-group">
-                <div class="range-row">
-                    <label for="{{ form.loan_amount.id_for_label }}">Loan Amount ($)</label>
-                </div>
+                <label for="{{ form.loan_amount.id_for_label }}">Loan Amount ($)</label>
                 {{ form.loan_amount }}
                 <input class="range-slider" type="range" min="10000" max="2000000" step="5000" data-slider-for="amount" aria-label="Loan amount slider">
                 {% if form.loan_amount.errors %}
@@ -97,19 +95,35 @@
 
         <section class="card">
             <h2 class="card-title">Principal vs. Interest Breakdown</h2>
-            <div class="split-bar" aria-hidden="true">
-                <div class="split-bar-principal" data-bar="principal" style="width: {{ breakdown.principal_percentage|default:70 }}%;"></div>
-                <div class="split-bar-interest" data-bar="interest" style="width: {{ breakdown.interest_percentage|default:30 }}%;"></div>
-            </div>
-            <div class="legend-row">
-                <span data-emi-output="principal-pct">{{ breakdown.principal_percentage|default:"70.0" }}% Principal</span>
-                <span data-emi-output="interest-pct">{{ breakdown.interest_percentage|default:"30.0" }}% Interest</span>
-            </div>
-            <div class="card-actions" style="margin-top:1.1rem;">
-                <a class="btn btn-primary" data-apply-link data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">
-                    Submit Loan Request With These Terms
-                </a>
-                <a class="btn btn-outline" href="{% url 'consultations:list' %}">Discuss With Advisor</a>
+            <div class="chart-row">
+                <div class="donut-wrap" aria-hidden="true">
+                    <svg class="donut-svg" viewBox="0 0 128 128">
+                        <circle cx="64" cy="64" r="52" fill="none" stroke="#f59e0b" stroke-width="16"></circle>
+                        <circle cx="64" cy="64" r="52" fill="none" stroke="#0d9488" stroke-width="16" stroke-dasharray="228 326.73" data-donut-principal></circle>
+                    </svg>
+                    <div class="donut-center">
+                        <div>
+                            <strong class="num" data-donut-center>{{ breakdown.principal_percentage|default:"70"|floatformat:0 }}%</strong>
+                            <span>Principal</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1; min-width:13rem;">
+                    <div class="split-bar" aria-hidden="true">
+                        <div class="split-bar-principal" data-bar="principal" style="width: {{ breakdown.principal_percentage|default:70 }}%;"></div>
+                        <div class="split-bar-interest" data-bar="interest" style="width: {{ breakdown.interest_percentage|default:30 }}%;"></div>
+                    </div>
+                    <div class="legend-row">
+                        <span><span class="legend-dot" style="background-color:var(--teal);"></span><span data-emi-output="principal-pct">{{ breakdown.principal_percentage|default:"70.0" }}% Principal</span></span>
+                        <span><span class="legend-dot" style="background-color:var(--gold);"></span><span data-emi-output="interest-pct">{{ breakdown.interest_percentage|default:"30.0" }}% Interest</span></span>
+                    </div>
+                    <div class="card-actions" style="margin-top:1rem;">
+                        <a class="btn btn-primary" data-apply-link data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">
+                            Request Loan With These Terms
+                        </a>
+                        <a class="btn btn-outline" href="{% url 'consultations:list' %}">Discuss With Advisor</a>
+                    </div>
+                </div>
             </div>
         </section>
     </div>

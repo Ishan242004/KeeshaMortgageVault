@@ -3,21 +3,98 @@
 {% block title %}Create Account | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="auth-wrap">
-    <div class="page-header">
-        <div>
-            <h1>Create Customer Account</h1>
-            <p class="page-subtitle">Register once to save EMI calculations, submit loan requests, upload documents, and book consultations.</p>
-        </div>
-    </div>
+<div class="auth-shell">
+    <aside class="auth-aside">
+        <h2>Create Your Customer Vault</h2>
+        <p>One free account connects your EMI calculations, loan requests, document uploads, and advisor consultations.</p>
+        <ul class="auth-perks">
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Save custom EMI plans and apply in one click</span>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Upload ID, salary, and property documents securely</span>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Book consultations and receive tracked updates</span>
+            </li>
+        </ul>
+    </aside>
 
     <section class="card">
+        <h1 class="mt-0" style="font-size:1.6rem; color:var(--navy); margin-bottom:0.35rem;">Create Customer Account</h1>
+        <p class="text-muted mt-0">Fields marked with <span class="required-mark">*</span> are required.</p>
+
         <form method="post" class="form-stack" novalidate>
             {% csrf_token %}
-            {% include "includes/form_fields.html" with form=form %}
+            {% if form.non_field_errors %}
+                <ul class="non-field-errors">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+            {% endif %}
+
+            <div class="field-group {% if form.username.errors %}has-error{% endif %}">
+                <label for="{{ form.username.id_for_label }}">{{ form.username.label }}<span class="required-mark">*</span></label>
+                {{ form.username }}
+                {% if form.username.help_text %}<span class="help-text">{{ form.username.help_text }}</span>{% endif %}
+                {% if form.username.errors %}<ul class="field-errors">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field-group {% if form.first_name.errors %}has-error{% endif %}">
+                    <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}<span class="required-mark">*</span></label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}<ul class="field-errors">{% for e in form.first_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+                <div class="field-group {% if form.last_name.errors %}has-error{% endif %}">
+                    <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}<span class="required-mark">*</span></label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}<ul class="field-errors">{% for e in form.last_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field-group {% if form.email.errors %}has-error{% endif %}">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}<span class="required-mark">*</span></label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<ul class="field-errors">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+                <div class="field-group {% if form.phone.errors %}has-error{% endif %}">
+                    <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}<span class="required-mark">*</span></label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}<ul class="field-errors">{% for e in form.phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field-group {% if form.city.errors %}has-error{% endif %}">
+                    <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+                    {{ form.city }}
+                    {% if form.city.errors %}<ul class="field-errors">{% for e in form.city.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+                <div class="field-group {% if form.preferred_contact.errors %}has-error{% endif %}">
+                    <label for="{{ form.preferred_contact.id_for_label }}">{{ form.preferred_contact.label }}</label>
+                    {{ form.preferred_contact }}
+                    {% if form.preferred_contact.errors %}<ul class="field-errors">{% for e in form.preferred_contact.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
+            <div class="field-grid-2">
+                <div class="field-group {% if form.password1.errors %}has-error{% endif %}">
+                    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}<span class="required-mark">*</span></label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<ul class="field-errors">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+                <div class="field-group {% if form.password2.errors %}has-error{% endif %}">
+                    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}<span class="required-mark">*</span></label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<ul class="field-errors">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-block">Create Customer Account</button>
         </form>
-        <p style="margin:1rem 0 0; text-align:center; color:var(--muted);">
+        <p class="text-muted mb-0" style="margin-top:1.15rem; text-align:center;">
             Already registered? <a href="{% url 'accounts:login' %}">Sign in here</a>.
         </p>
     </section>

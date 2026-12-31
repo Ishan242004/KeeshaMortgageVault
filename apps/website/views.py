@@ -18,6 +18,7 @@ def home(request):
         {
             'featured_loans': featured_loans,
             'total_active_loans': total_active_loans,
+            'categories': LoanOption.CATEGORY_CHOICES,
         },
     )
 

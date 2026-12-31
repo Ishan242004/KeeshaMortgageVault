@@ -6,62 +6,130 @@
 <section class="hero">
     <div>
         <span class="hero-eyebrow">Smart Mortgage &amp; Loan Management</span>
-        <h1>Plan Your Home Loan With Clarity, Speed, and Advisor Support.</h1>
+        <h1>Clear Home Financing Built Around Your Monthly Budget.</h1>
         <p class="hero-lead">
-            Compare transparent mortgage plans, calculate monthly EMIs in seconds, submit formal loan requests,
-            upload verification documents safely, and book consultations with dedicated advisors.
+            Compare {{ total_active_loans }} transparent mortgage programs, preview monthly EMIs live,
+            submit formal loan requests, upload verification files securely, and book advisor consultations.
         </p>
         <div class="hero-cta">
             <a class="btn btn-primary" href="{% url 'mortgages:list' %}">Explore Loan Options</a>
-            <a class="btn btn-outline" href="{% url 'mortgages:calculator' %}">Calculate EMI</a>
+            <a class="btn btn-outline" href="{% url 'mortgages:calculator' %}">Full EMI Calculator</a>
             {% if user.is_authenticated %}
                 <a class="btn btn-outline" href="{% url 'enquiries:loan_request' %}">Submit Loan Request</a>
             {% else %}
-                <a class="btn btn-outline" href="{% url 'accounts:register' %}">Get Started</a>
+                <a class="btn btn-outline" href="{% url 'accounts:register' %}">Create Free Account</a>
             {% endif %}
         </div>
+        <ul class="hero-trust-list">
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Transparent APR &amp; Fees</span>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Protected Document Vault</span>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>1-on-1 Advisor Sessions</span>
+            </li>
+        </ul>
     </div>
 
-    <aside class="hero-panel" aria-label="Platform highlights">
-        <h2>Everything in One Mortgage Vault</h2>
-        <div class="hero-metrics">
-            <div class="hero-metric">
-                <span class="hero-metric-label">Active Loan Plans</span>
-                <span class="hero-metric-value num">{{ total_active_loans }}</span>
+    <aside class="hero-calculator-card" data-hero-emi aria-label="Quick EMI Estimator">
+        <div class="hero-calc-header">
+            <h2>Quick EMI Estimator</h2>
+            <a class="btn btn-outline btn-sm" href="{% url 'mortgages:calculator' %}">Full Schedule</a>
+        </div>
+
+        <div class="hero-calc-result">
+            <div>
+                <span class="hero-calc-result-label">Estimated Monthly EMI</span>
+                <span class="hero-calc-result-emi num" data-hero-output="monthly">$1,648.13</span>
             </div>
-            <div class="hero-metric">
-                <span class="hero-metric-label">EMI Planning</span>
-                <span class="hero-metric-value">Instant</span>
-            </div>
-            <div class="hero-metric">
-                <span class="hero-metric-label">Document Vault</span>
-                <span class="hero-metric-value">Protected</span>
-            </div>
-            <div class="hero-metric">
-                <span class="hero-metric-label">Advisor Sessions</span>
-                <span class="hero-metric-value">1-on-1</span>
+            <div class="hero-calc-sub">
+                <div>Interest: <strong class="num" data-hero-output="interest">$145,550.25</strong></div>
+                <div>Total: <strong class="num" data-hero-output="total">$395,550.25</strong></div>
             </div>
         </div>
-        <p style="margin:0; font-size:0.9rem; color:#cbd5e1;">
-            Already a customer? Sign in to track loan requests, uploaded documents, saved EMI calculations, and upcoming appointments.
-        </p>
+
+        <div class="hero-calc-controls">
+            <div>
+                <div class="slider-meta">
+                    <label for="hero-amount">Loan Amount</label>
+                    <span class="slider-value num" data-hero-label="amount">$250,000</span>
+                </div>
+                <input id="hero-amount" class="range-slider" type="range" min="25000" max="1500000" step="5000" value="250000" data-hero-input="amount">
+            </div>
+
+            <div>
+                <div class="slider-meta">
+                    <label for="hero-rate">Annual Interest Rate</label>
+                    <span class="slider-value num" data-hero-label="rate">6.15%</span>
+                </div>
+                <input id="hero-rate" class="range-slider" type="range" min="2" max="15" step="0.05" value="6.15" data-hero-input="rate">
+            </div>
+
+            <div>
+                <div class="slider-meta">
+                    <label for="hero-tenure">Repayment Tenure</label>
+                    <span class="slider-value num" data-hero-label="tenure">20 years</span>
+                </div>
+                <input id="hero-tenure" class="range-slider" type="range" min="3" max="35" step="1" value="20" data-hero-input="tenure">
+            </div>
+
+            <a class="btn btn-primary btn-block" data-hero-apply data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">
+                Apply With This Estimate
+            </a>
+        </div>
     </aside>
 </section>
 
 <section class="section-block">
     <div class="section-heading">
-        <h2>Featured Loan &amp; Mortgage Options</h2>
+        <div>
+            <h2>Browse by Loan Category</h2>
+            <p>Select a mortgage category tailored to your purchase, refinance, or property expansion goal.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="{% url 'mortgages:list' %}">See All Categories</a>
+    </div>
+
+    <div class="grid-5">
+        {% for key, label in categories %}
+            <a class="category-tile" href="{% url 'mortgages:list' %}?category={{ key }}">
+                <span class="tile-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 11l9-7 9 7"/>
+                        <path d="M5 10v10h14V10"/>
+                    </svg>
+                </span>
+                <strong>{{ label }}</strong>
+                <span>Explore rates &amp; eligibility &rarr;</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <h2>Featured Mortgage &amp; Loan Plans</h2>
+            <p>Competitive fixed-rate financing options with transparent processing fees and flexible tenures.</p>
+        </div>
         <a class="btn btn-outline btn-sm" href="{% url 'mortgages:list' %}">View All Plans</a>
     </div>
 
     {% if featured_loans %}
         <div class="grid-3">
             {% for loan in featured_loans %}
-                <article class="card loan-card">
+                <article class="card card-hover loan-card">
                     <div>
-                        <span class="loan-rate-pill num">{{ loan.interest_rate }}% APR</span>
-                        <h3 class="card-title" style="margin-top:0.75rem;">{{ loan.name }}</h3>
-                        <p style="color:var(--muted); margin:0;">{{ loan.short_description }}</p>
+                        <div class="loan-card-top">
+                            <span class="loan-rate-pill num">{{ loan.interest_rate }}% APR</span>
+                            <span class="loan-category-label">{{ loan.get_category_display }}</span>
+                        </div>
+                        <h3 class="card-title" style="margin-top:0.85rem;">{{ loan.name }}</h3>
+                        <p class="text-muted mt-0 mb-0">{{ loan.short_description }}</p>
                     </div>
                     <div class="loan-specs">
                         <div>
@@ -87,49 +155,85 @@
 
 <section class="section-block">
     <div class="section-heading">
-        <h2>How KeeshaMortgageVault Works</h2>
-        <a href="{% url 'website:about' %}">Learn more about our process</a>
+        <div>
+            <h2>How KeeshaMortgageVault Works</h2>
+            <p>From comparing interest rates to document review and advisor consultation in four clear steps.</p>
+        </div>
+        <a href="{% url 'website:about' %}">Read full overview &rarr;</a>
     </div>
     <div class="grid-4">
-        <div class="card">
+        <div class="card card-hover">
             <div class="step-number">1</div>
-            <h3 class="card-title">Explore Loan Options</h3>
-            <p style="color:var(--muted); margin:0;">
-                Compare rates, tenure ranges, eligibility criteria, and document checklists across mortgage categories.
+            <h3 class="card-title">Compare Loan Plans</h3>
+            <p class="text-muted mt-0 mb-0">
+                Review interest rates, tenure ranges, eligibility guidelines, and required document checklists.
             </p>
         </div>
-        <div class="card">
+        <div class="card card-hover">
             <div class="step-number">2</div>
             <h3 class="card-title">Calculate Monthly EMI</h3>
-            <p style="color:var(--muted); margin:0;">
-                Adjust loan amount, interest rate, and years interactively and save calculations to your account.
+            <p class="text-muted mt-0 mb-0">
+                Adjust loan amount, rate, and years interactively, inspect yearly schedules, and save calculations.
             </p>
         </div>
-        <div class="card">
+        <div class="card card-hover">
             <div class="step-number">3</div>
             <h3 class="card-title">Request &amp; Upload Docs</h3>
-            <p style="color:var(--muted); margin:0;">
-                Submit a structured loan request and attach ID, income, and property documents in a protected vault.
+            <p class="text-muted mt-0 mb-0">
+                Submit your loan request with a tracking code and upload supporting files in a protected vault.
             </p>
         </div>
-        <div class="card">
+        <div class="card card-hover">
             <div class="step-number">4</div>
             <h3 class="card-title">Book Consultation</h3>
-            <p style="color:var(--muted); margin:0;">
-                Schedule an online video, phone, or in-branch consultation and follow every update in your dashboard.
+            <p class="text-muted mt-0 mb-0">
+                Schedule an online video, phone, or in-branch session and track advisor updates on your dashboard.
             </p>
         </div>
     </div>
 </section>
 
-<section class="section-block card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-    <div>
-        <h2 style="margin:0 0 0.25rem; color:var(--navy);">Have questions before applying?</h2>
-        <p style="margin:0; color:var(--muted);">Send an enquiry to our mortgage advisors or book a personalized consultation session.</p>
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers about EMI estimates, document security, and consultation bookings.</p>
+        </div>
     </div>
-    <div class="card-actions">
+
+    <div class="faq-list">
+        <details class="faq-item" open>
+            <summary>Can I calculate my monthly EMI without creating an account?</summary>
+            <p>
+                Yes. Both the homepage estimator and the full EMI Calculator are publicly available.
+                Creating a free customer account lets you save calculations, submit loan requests, and track updates.
+            </p>
+        </details>
+        <details class="faq-item">
+            <summary>What file formats are accepted in the Document Vault?</summary>
+            <p>
+                You can upload PDF, JPG, JPEG, PNG, DOC, and DOCX files up to 5 MB each. All uploaded documents
+                are access-controlled and downloadable only by you and authorized staff reviewers.
+            </p>
+        </details>
+        <details class="faq-item">
+            <summary>How do consultations work once I book a slot?</summary>
+            <p>
+                Pick your preferred date, time slot, and meeting mode (Online Video, Phone Call, or In-Branch).
+                Our advisory team assigns an advisor and confirms your booking directly in your dashboard.
+            </p>
+        </details>
+    </div>
+</section>
+
+<section class="section-block cta-banner">
+    <div>
+        <h2>Ready to take the next step toward your mortgage?</h2>
+        <p>Speak with a specialist via consultation or submit a general enquiry with our team.</p>
+    </div>
+    <div class="card-actions" style="margin-top:0;">
         <a class="btn btn-outline" href="{% url 'enquiries:contact' %}">Send Enquiry</a>
-        <a class="btn btn-navy" href="{% url 'consultations:list' %}">Book Consultation</a>
+        <a class="btn btn-primary" href="{% url 'consultations:list' %}">Book Consultation</a>
     </div>
 </section>
 {% endblock %}

@@ -14,23 +14,23 @@
 {% include "dashboard/_staff_nav.html" %}
 
 <section class="grid-4">
-    <div class="kpi-card">
+    <div class="kpi-card kpi-card-navy">
         <p class="kpi-label">Registered Customers</p>
         <p class="kpi-value num">{{ stats.customers_count }}</p>
-        <p class="kpi-sub"><a href="{% url 'dashboard:staff_customers' %}">View customers</a></p>
+        <p class="kpi-sub"><a href="{% url 'dashboard:staff_customers' %}">View directory &rarr;</a></p>
     </div>
     <div class="kpi-card">
         <p class="kpi-label">Pending Loan Requests</p>
         <p class="kpi-value num">{{ stats.pending_loan_requests }}</p>
         <p class="kpi-sub">{{ stats.total_loan_requests }} total requests</p>
     </div>
-    <div class="kpi-card">
-        <p class="kpi-label">Pending Document Reviews</p>
+    <div class="kpi-card kpi-card-navy">
+        <p class="kpi-label">Pending Doc Reviews</p>
         <p class="kpi-value num">{{ stats.pending_documents }}</p>
-        <p class="kpi-sub"><a href="{% url 'dashboard:staff_documents' %}?status=pending">Review queue</a></p>
+        <p class="kpi-sub"><a href="{% url 'dashboard:staff_documents' %}?status=pending">Open review queue &rarr;</a></p>
     </div>
     <div class="kpi-card">
-        <p class="kpi-label">Pending Consultations &amp; Enquiries</p>
+        <p class="kpi-label">Consultations / Enquiries</p>
         <p class="kpi-value num">{{ stats.pending_consultations }} / {{ stats.open_enquiries }}</p>
         <p class="kpi-sub">{{ stats.active_loans }} active loan products</p>
     </div>
@@ -38,9 +38,9 @@
 
 <div class="grid-2 section-block">
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Loan Requests</h2>
-            <a href="{% url 'dashboard:staff_loan_requests' %}">Manage All</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Loan Requests</h2>
+            <a href="{% url 'dashboard:staff_loan_requests' %}">Manage All &rarr;</a>
         </div>
         {% if recent_loan_requests %}
             <div class="table-wrap">
@@ -67,9 +67,9 @@
     </section>
 
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Document Uploads</h2>
-            <a href="{% url 'dashboard:staff_documents' %}">Review All</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Document Uploads</h2>
+            <a href="{% url 'dashboard:staff_documents' %}">Review All &rarr;</a>
         </div>
         {% if recent_documents %}
             <div class="table-wrap">
@@ -97,9 +97,9 @@
 
 <div class="grid-2 section-block">
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Consultations</h2>
-            <a href="{% url 'dashboard:staff_consultations' %}">Manage All</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Consultations</h2>
+            <a href="{% url 'dashboard:staff_consultations' %}">Manage All &rarr;</a>
         </div>
         {% if recent_consultations %}
             <div class="table-wrap">
@@ -126,9 +126,9 @@
     </section>
 
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Enquiries</h2>
-            <a href="{% url 'dashboard:staff_enquiries' %}">Manage All</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Enquiries</h2>
+            <a href="{% url 'dashboard:staff_enquiries' %}">Manage All &rarr;</a>
         </div>
         {% if recent_enquiries %}
             <div class="table-wrap">

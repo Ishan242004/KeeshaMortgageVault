@@ -24,7 +24,7 @@
         <p class="kpi-value num">{{ stats.loan_requests_count }}</p>
         <p class="kpi-sub">{{ stats.pre_approved_count }} pre-approved</p>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card kpi-card-navy">
         <p class="kpi-label">Uploaded Documents</p>
         <p class="kpi-value num">{{ stats.documents_count }}</p>
         <p class="kpi-sub">{{ stats.verified_documents_count }} verified</p>
@@ -34,7 +34,7 @@
         <p class="kpi-value num">{{ stats.consultations_count }}</p>
         <p class="kpi-sub">{{ stats.upcoming_consultations_count }} upcoming</p>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card kpi-card-navy">
         <p class="kpi-label">Saved EMI Plans</p>
         <p class="kpi-value num">{{ stats.saved_emis_count }}</p>
         <p class="kpi-sub">{{ stats.enquiries_count }} tracked enquiries</p>
@@ -43,9 +43,9 @@
 
 <div class="grid-2 section-block">
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Loan Requests</h2>
-            <a href="{% url 'enquiries:my_requests' %}">View All</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Loan Requests</h2>
+            <a href="{% url 'enquiries:my_requests' %}">View All &rarr;</a>
         </div>
         {% if loan_requests %}
             <div class="table-wrap">
@@ -76,9 +76,9 @@
     </section>
 
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Recent Uploaded Documents</h2>
-            <a href="{% url 'documents:list' %}">Manage Vault</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Recent Uploaded Documents</h2>
+            <a href="{% url 'documents:list' %}">Manage Vault &rarr;</a>
         </div>
         {% if documents %}
             <div class="table-wrap">
@@ -111,9 +111,9 @@
 
 <div class="grid-2 section-block">
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Upcoming Consultations</h2>
-            <a href="{% url 'consultations:list' %}">Manage</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Upcoming Consultations</h2>
+            <a href="{% url 'consultations:list' %}">Manage &rarr;</a>
         </div>
         {% if consultations %}
             <div class="table-wrap">
@@ -144,9 +144,9 @@
     </section>
 
     <section class="card">
-        <div class="section-heading">
-            <h2 class="card-title">Saved EMI Calculations</h2>
-            <a href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
+        <div class="section-heading" style="margin-bottom:0.85rem;">
+            <h2 class="card-title mb-0">Saved EMI Calculations</h2>
+            <a href="{% url 'mortgages:calculator' %}">EMI Calculator &rarr;</a>
         </div>
         {% if emi_calculations %}
             <div class="table-wrap">

@@ -7,31 +7,66 @@
     <div>
         <h1>About KeeshaMortgageVault</h1>
         <p class="page-subtitle">
-            A structured mortgage and loan management platform built to make home financing clear, transparent, and trackable.
+            A modern mortgage and loan management platform designed for transparent borrowing and organized advisor review.
         </p>
     </div>
-    <a class="btn btn-primary" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
+    <div class="card-actions">
+        <a class="btn btn-primary" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
+        <a class="btn btn-outline" href="{% url 'mortgages:calculator' %}">EMI Calculator</a>
+    </div>
 </div>
 
-<div class="grid-2">
+<div class="grid-3">
+    <section class="card card-hover">
+        <span class="tile-icon" style="margin-bottom:0.85rem;" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <h2 class="card-title">Transparent Financing</h2>
+        <p class="text-muted mt-0 mb-0">
+            Browse active mortgage plans with upfront APR rates, processing fees, tenure bounds, and complete eligibility summaries.
+        </p>
+    </section>
+
+    <section class="card card-hover">
+        <span class="tile-icon" style="margin-bottom:0.85rem;" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <h2 class="card-title">Protected Document Vault</h2>
+        <p class="text-muted mt-0 mb-0">
+            Customer identity, income, and property records are validated by format and size and served only via authenticated ownership checks.
+        </p>
+    </section>
+
+    <section class="card card-hover">
+        <span class="tile-icon" style="margin-bottom:0.85rem;" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <h2 class="card-title">Guided Advisory Support</h2>
+        <p class="text-muted mt-0 mb-0">
+            Book video, phone, or in-branch consultations, submit tracked enquiries, and follow every advisor note from your dashboard.
+        </p>
+    </section>
+</div>
+
+<div class="grid-2 section-block">
     <section class="card">
-        <h2 class="card-title">What Customers Can Do</h2>
-        <ul>
-            <li>Review active home purchase, first-time buyer, refinance, equity, and commercial loan plans.</li>
-            <li>Estimate monthly EMIs, total interest, and yearly amortization schedules before committing.</li>
-            <li>Submit loan requests linked to specific mortgage products and track review status updates.</li>
-            <li>Upload supporting documents securely and monitor advisor verification notes.</li>
-            <li>Book 1-on-1 consultations (video, phone, or in-branch) and ask questions via enquiries.</li>
+        <h2 class="card-title">Customer Capabilities</h2>
+        <ul style="color:var(--muted); margin-bottom:0;">
+            <li>Register a personal customer account and keep income/contact details ready for pre-filling.</li>
+            <li>Compare fixed, first-time buyer, refinance, equity, and commercial property loan options.</li>
+            <li>Run live EMI simulations with yearly amortization tables and save scenarios to your dashboard.</li>
+            <li>Submit loan requests with auto-generated tracking codes (`KMV-REQ-XXXX`) and attach documents.</li>
+            <li>Schedule 1-on-1 consultations and submit tracked enquiries.</li>
         </ul>
     </section>
 
     <section class="card">
-        <h2 class="card-title">Security &amp; Access Controls</h2>
-        <ul>
-            <li>Built on Django's session-backed authentication, CSRF protection, and role-based permissions.</li>
-            <li>Customer loan requests, saved calculations, consultations, and documents are isolated per user account.</li>
-            <li>Uploaded documents are served strictly through authenticated ownership checks &mdash; never public links.</li>
-            <li>Dedicated Staff Management Portal allows authorized advisors to review requests, documents, and bookings.</li>
+        <h2 class="card-title">Security &amp; Role Architecture</h2>
+        <ul style="color:var(--muted); margin-bottom:0;">
+            <li>Powered by Django session authentication, CSRF protection, and HTTPOnly cookies.</li>
+            <li>Strict customer data isolation: customers see only their own calculations, requests, documents, and appointments.</li>
+            <li>Role-separated Staff Portal (`is_staff=True`) blocks non-staff users with `403 Forbidden`.</li>
+            <li>Advisor audit tracking records reviewer identity and timestamp on every verified/rejected document.</li>
         </ul>
     </section>
 </div>
