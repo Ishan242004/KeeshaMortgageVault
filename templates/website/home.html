@@ -11,7 +11,7 @@
 <section class="hero">
     <div>
         <span class="hero-eyebrow">Smart Mortgage &amp; Loan Management</span>
-        <h1>Clear Home Financing Built Around Your Monthly Budget.</h1>
+        <h1>Clear Home Financing Built Around <span class="hero-highlight">Your Monthly Budget.</span></h1>
         <p class="hero-lead">
             Compare {{ total_active_loans }} transparent mortgage programs, preview monthly EMIs live,
             submit formal loan requests, upload verification files securely, and book advisor consultations.
@@ -96,18 +96,57 @@
     </aside>
 </section>
 
+<section class="trust-strip" aria-label="Platform highlights">
+    <div class="trust-stat">
+        <span class="tile-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <div>
+            <strong class="num">{{ total_active_loans }} Active Plans</strong>
+            <span>Tailored property loans</span>
+        </div>
+    </div>
+    <div class="trust-stat">
+        <span class="tile-icon tile-blue" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4M8 18h4"/></svg>
+        </span>
+        <div>
+            <strong>Live EMI Planning</strong>
+            <span>Yearly amortization view</span>
+        </div>
+    </div>
+    <div class="trust-stat">
+        <span class="tile-icon tile-indigo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <div>
+            <strong>Protected Vault</strong>
+            <span>Private file downloads</span>
+        </div>
+    </div>
+    <div class="trust-stat">
+        <span class="tile-icon tile-amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <div>
+            <strong>1-on-1 Advisory</strong>
+            <span>Video, phone &amp; branch</span>
+        </div>
+    </div>
+</section>
+
 <section class="section-block" data-reveal>
     <div class="section-heading">
         <div>
             <h2>Browse by Loan Category</h2>
-            <p>Select a mortgage category tailored to your purchase, refinance, or property expansion goal.</p>
+            <p>Select a color-coded mortgage category tailored to your purchase, refinance, or property expansion goal.</p>
         </div>
         <a class="btn btn-outline btn-sm" href="{% url 'mortgages:list' %}">See All Categories</a>
     </div>
 
     <div class="grid-5">
         {% for key, label in categories %}
-            <a class="category-tile" href="{% url 'mortgages:list' %}?category={{ key }}">
+            <a class="category-tile cat-{{ key }}" href="{% url 'mortgages:list' %}?category={{ key }}">
                 <span class="tile-icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 11l9-7 9 7"/>
@@ -121,19 +160,19 @@
     </div>
 </section>
 
-<section class="section-block" data-reveal>
+<section class="section-block section-band" data-reveal>
     <div class="section-heading">
         <div>
             <h2>Featured Mortgage &amp; Loan Plans</h2>
             <p>Competitive fixed-rate financing options with transparent processing fees and flexible tenures.</p>
         </div>
-        <a class="btn btn-outline btn-sm" href="{% url 'mortgages:list' %}">View All Plans</a>
+        <a class="btn btn-blue btn-sm" href="{% url 'mortgages:list' %}">View All Plans</a>
     </div>
 
     {% if featured_loans %}
         <div class="grid-3">
             {% for loan in featured_loans %}
-                <article class="card card-hover loan-card">
+                <article class="card card-hover loan-card cat-{{ loan.category }}">
                     <div>
                         <div class="loan-card-top">
                             <span class="loan-rate-pill num">{{ loan.interest_rate }}% APR</span>
@@ -173,28 +212,28 @@
         <a href="{% url 'website:about' %}">Read full overview &rarr;</a>
     </div>
     <div class="grid-4">
-        <div class="card card-hover">
+        <div class="card card-hover step-teal">
             <div class="step-number">1</div>
             <h3 class="card-title">Compare Loan Plans</h3>
             <p class="text-muted mt-0 mb-0">
                 Review interest rates, tenure ranges, eligibility guidelines, and required document checklists.
             </p>
         </div>
-        <div class="card card-hover">
+        <div class="card card-hover step-blue">
             <div class="step-number">2</div>
             <h3 class="card-title">Calculate Monthly EMI</h3>
             <p class="text-muted mt-0 mb-0">
                 Adjust loan amount, rate, and years interactively, inspect yearly schedules, and save calculations.
             </p>
         </div>
-        <div class="card card-hover">
+        <div class="card card-hover step-indigo">
             <div class="step-number">3</div>
             <h3 class="card-title">Request &amp; Upload Docs</h3>
             <p class="text-muted mt-0 mb-0">
                 Submit your loan request with a tracking code and upload supporting files in a protected vault.
             </p>
         </div>
-        <div class="card card-hover">
+        <div class="card card-hover step-amber">
             <div class="step-number">4</div>
             <h3 class="card-title">Book Consultation</h3>
             <p class="text-muted mt-0 mb-0">

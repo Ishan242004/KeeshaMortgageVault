@@ -3,19 +3,21 @@
 {% block title %}Review {{ loan_request.reference_code }} | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
-        <span class="badge badge-{{ loan_request.status }}">{{ loan_request.get_status_display }}</span>
-        <h1 style="margin-top:0.5rem;">Review Loan Request {{ loan_request.reference_code }}</h1>
-        <p class="page-subtitle">Customer: {{ loan_request.user.get_full_name|default:loan_request.user.username }} ({{ loan_request.user.email }})</p>
+        <span class="banner-eyebrow">{{ loan_request.get_status_display }}</span>
+        <h1>Review Loan Request {{ loan_request.reference_code }}</h1>
+        <p>Customer: {{ loan_request.user.get_full_name|default:loan_request.user.username }} ({{ loan_request.user.email }})</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'dashboard:staff_loan_requests' %}">Back to Loan Requests</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:staff_loan_requests' %}">Back to Loan Requests</a>
+    </div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
 <div class="split-layout">
-    <section class="card">
+    <section class="card card-accent-blue">
         <h2 class="card-title">Applicant Submission</h2>
         <p><strong>Loan Product:</strong> {{ loan_request.loan_option.name|default:"-" }}</p>
         <p><strong>Requested Amount:</strong> <span class="num">${{ loan_request.requested_amount|floatformat:2 }}</span></p>
@@ -41,11 +43,11 @@
                 {% endfor %}
             </ul>
         {% else %}
-            <p style="color:var(--muted); margin-bottom:0;">No documents attached.</p>
+            <p class="text-muted mb-0">No documents attached.</p>
         {% endif %}
     </section>
 
-    <section class="card">
+    <section class="card card-accent-teal">
         <h2 class="card-title">Update Status &amp; Staff Remarks</h2>
         <form method="post" class="form-stack">
             {% csrf_token %}

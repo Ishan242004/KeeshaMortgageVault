@@ -3,16 +3,19 @@
 {% block title %}Document Vault | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-indigo">
     <div>
+        <span class="banner-eyebrow">Protected File Storage</span>
         <h1>Customer Document Vault</h1>
-        <p class="page-subtitle">Upload identity, income, bank, and property documents securely (PDF, JPG, PNG, DOC, DOCX up to 5 MB).</p>
+        <p>Upload identity, income, bank, and property documents securely (PDF, JPG, PNG, DOC, DOCX up to 5 MB).</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Back to Dashboard</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Back to Dashboard</a>
+    </div>
+</section>
 
 <div class="split-layout">
-    <section class="card">
+    <section class="card card-accent-indigo">
         <h2 class="card-title">Upload New Document</h2>
         <form method="post" enctype="multipart/form-data" class="form-stack" novalidate>
             {% csrf_token %}
@@ -21,7 +24,7 @@
         </form>
     </section>
 
-    <section class="card">
+    <section class="card card-accent-teal">
         <h2 class="card-title">Your Uploaded Documents</h2>
         {% if documents %}
             <div class="table-wrap">
@@ -40,7 +43,7 @@
                             <tr>
                                 <td>
                                     <strong>{{ doc.title }}</strong><br>
-                                    <small style="color:var(--muted);">{{ doc.filename }}</small>
+                                    <small class="text-muted">{{ doc.filename }}</small>
                                     {% if doc.review_notes %}
                                         <br><small style="color:var(--navy);">Note: {{ doc.review_notes }}</small>
                                     {% endif %}

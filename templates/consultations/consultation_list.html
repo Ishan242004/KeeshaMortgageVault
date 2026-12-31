@@ -3,16 +3,19 @@
 {% block title %}Consultations | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-amber">
     <div>
+        <span class="banner-eyebrow">1-on-1 Advisory</span>
         <h1>Book a Mortgage Consultation</h1>
-        <p class="page-subtitle">Schedule a 1-on-1 online video, phone, or in-branch consultation with a mortgage specialist.</p>
+        <p>Schedule an online video, phone, or in-branch consultation with a mortgage specialist.</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Back to Dashboard</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:home' %}">Back to Dashboard</a>
+    </div>
+</section>
 
 <div class="split-layout">
-    <section class="card">
+    <section class="card card-accent-amber">
         <h2 class="card-title">Schedule New Appointment</h2>
         <form method="post" class="form-stack" novalidate>
             {% csrf_token %}
@@ -21,7 +24,7 @@
         </form>
     </section>
 
-    <section class="card">
+    <section class="card card-accent-navy">
         <h2 class="card-title">Your Consultations</h2>
         {% if consultations %}
             <div class="table-wrap">
@@ -40,9 +43,9 @@
                             <tr>
                                 <td>
                                     <strong>{{ item.topic }}</strong>
-                                    {% if item.loan_option %}<br><small style="color:var(--muted);">{{ item.loan_option.name }}</small>{% endif %}
+                                    {% if item.loan_option %}<br><small class="text-muted">{{ item.loan_option.name }}</small>{% endif %}
                                     {% if item.assigned_advisor %}<br><small style="color:var(--navy);">Advisor: {{ item.assigned_advisor.get_full_name|default:item.assigned_advisor.username }}</small>{% endif %}
-                                    {% if item.staff_notes %}<br><small style="color:var(--muted);">Note: {{ item.staff_notes }}</small>{% endif %}
+                                    {% if item.staff_notes %}<br><small class="text-muted">Note: {{ item.staff_notes }}</small>{% endif %}
                                 </td>
                                 <td class="num">{{ item.preferred_date|date:"M d, Y" }}<br><small>{{ item.get_preferred_time_slot_display }}</small></td>
                                 <td>{{ item.get_consultation_type_display }}</td>
@@ -54,7 +57,7 @@
                                             <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
                                         </form>
                                     {% else %}
-                                        <span style="color:var(--muted); font-size:0.84rem;">Closed</span>
+                                        <span class="text-muted" style="font-size:0.84rem;">Closed</span>
                                     {% endif %}
                                 </td>
                             </tr>

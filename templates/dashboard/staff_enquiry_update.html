@@ -3,25 +3,27 @@
 {% block title %}Reply to Enquiry | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
-        <span class="badge badge-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
-        <h1 style="margin-top:0.5rem;">{{ enquiry.subject }}</h1>
-        <p class="page-subtitle">From {{ enquiry.name }} ({{ enquiry.email }}{% if enquiry.phone %} &bull; {{ enquiry.phone }}{% endif %})</p>
+        <span class="banner-eyebrow">{{ enquiry.get_status_display }}</span>
+        <h1>{{ enquiry.subject }}</h1>
+        <p>From {{ enquiry.name }} ({{ enquiry.email }}{% if enquiry.phone %} &bull; {{ enquiry.phone }}{% endif %})</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'dashboard:staff_enquiries' %}">Back to Enquiries</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:staff_enquiries' %}">Back to Enquiries</a>
+    </div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
 <div class="split-layout">
-    <section class="card">
+    <section class="card card-accent-blue">
         <h2 class="card-title">Customer Message</h2>
         <p>{{ enquiry.message }}</p>
-        <p style="margin-bottom:0; color:var(--muted); font-size:0.86rem;">Submitted {{ enquiry.created_at|date:"M d, Y H:i" }}</p>
+        <p class="mb-0 text-muted" style="font-size:0.86rem;">Submitted {{ enquiry.created_at|date:"M d, Y H:i" }}</p>
     </section>
 
-    <section class="card">
+    <section class="card card-accent-teal">
         <h2 class="card-title">Update Status &amp; Reply</h2>
         <form method="post" class="form-stack">
             {% csrf_token %}

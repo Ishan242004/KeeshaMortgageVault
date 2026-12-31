@@ -3,12 +3,13 @@
 {% block title %}Document Review Queue | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-indigo">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Customer Document Review</h1>
-        <p class="page-subtitle">Inspect uploaded documents and verify or request re-uploads.</p>
+        <p>Inspect uploaded documents and verify or request re-uploads.</p>
     </div>
-</div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
@@ -21,7 +22,7 @@
     </div>
 </div>
 
-<section class="card">
+<section class="card card-accent-indigo">
     {% if documents %}
         <div class="table-wrap">
             <table class="data-table">
@@ -38,7 +39,7 @@
                 <tbody>
                     {% for doc in documents %}
                         <tr>
-                            <td><strong>{{ doc.title }}</strong><br><small style="color:var(--muted);">{{ doc.filename }}</small></td>
+                            <td><strong>{{ doc.title }}</strong><br><small class="text-muted">{{ doc.filename }}</small></td>
                             <td>{{ doc.user.get_full_name|default:doc.user.username }}</td>
                             <td>{{ doc.get_document_type_display }}</td>
                             <td>{{ doc.loan_request.reference_code|default:"General" }}</td>

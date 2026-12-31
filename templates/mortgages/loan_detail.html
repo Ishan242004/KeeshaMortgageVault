@@ -3,21 +3,21 @@
 {% block title %}{{ loan.name }} | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-teal">
     <div>
-        <span class="loan-rate-pill num">{{ loan.get_category_display }} &bull; {{ loan.interest_rate }}% APR</span>
-        <h1 style="margin-top:0.5rem;">{{ loan.name }}</h1>
-        <p class="page-subtitle">{{ loan.short_description }}</p>
+        <span class="banner-eyebrow num">{{ loan.get_category_display }} &bull; {{ loan.interest_rate }}% APR</span>
+        <h1>{{ loan.name }}</h1>
+        <p>{{ loan.short_description }}</p>
     </div>
-    <div class="card-actions">
+    <div class="banner-actions">
         <a class="btn btn-primary" href="{% url 'mortgages:calculator' %}?loan={{ loan.slug }}">Calculate EMI</a>
-        <a class="btn btn-navy" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Submit Loan Request</a>
+        <a class="btn btn-outline" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Submit Loan Request</a>
     </div>
-</div>
+</section>
 
 <div class="split-layout">
     <div class="form-stack">
-        <section class="card">
+        <section class="card card-accent-teal">
             <h2 class="card-title">Program Overview</h2>
             <p>{{ loan.description }}</p>
 
@@ -49,14 +49,14 @@
             </div>
         </section>
 
-        <section class="card">
+        <section class="card card-accent-blue">
             <h2 class="card-title">Eligibility Criteria</h2>
-            <p style="margin:0;">{{ loan.eligibility_summary }}</p>
+            <p class="text-muted mb-0">{{ loan.eligibility_summary }}</p>
         </section>
 
-        <section class="card">
+        <section class="card card-accent-indigo">
             <h2 class="card-title">Required Supporting Documents</h2>
-            <p style="margin:0;">{{ loan.required_documents_summary }}</p>
+            <p class="text-muted mb-0">{{ loan.required_documents_summary }}</p>
         </section>
     </div>
 
@@ -82,12 +82,12 @@
             </div>
         </section>
 
-        <section class="card">
+        <section class="card card-accent-amber">
             <h2 class="card-title">Next Steps</h2>
-            <p style="color:var(--muted);">Customize your exact loan amount and tenure, or speak with an advisor before requesting.</p>
+            <p class="text-muted">Customize your exact loan amount and tenure, or speak with an advisor before requesting.</p>
             <div class="form-stack">
                 <a class="btn btn-primary btn-block" href="{% url 'mortgages:calculator' %}?loan={{ loan.slug }}">Customize in EMI Calculator</a>
-                <a class="btn btn-navy btn-block" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Request This Loan</a>
+                <a class="btn btn-blue btn-block" href="{% url 'enquiries:loan_request' %}?loan={{ loan.slug }}">Request This Loan</a>
                 <a class="btn btn-outline btn-block" href="{% url 'consultations:list' %}?loan={{ loan.slug }}">Book Consultation for This Plan</a>
                 <a class="btn btn-outline btn-block" href="{% url 'mortgages:list' %}">&larr; All Loan Options</a>
             </div>

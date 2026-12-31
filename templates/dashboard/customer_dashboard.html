@@ -3,46 +3,67 @@
 {% block title %}Customer Dashboard | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-navy">
     <div>
+        <span class="banner-eyebrow">Customer Workspace</span>
         <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
-        <p class="page-subtitle">Track your loan requests, uploaded documents, consultations, saved EMI calculations, and enquiries.</p>
+        <p>Track your loan requests, uploaded documents, consultations, saved EMI calculations, and enquiries.</p>
     </div>
-    <div class="card-actions">
+    <div class="banner-actions">
         {% if request.user.is_staff %}
-            <a class="btn btn-navy" href="{% url 'dashboard:staff_home' %}">Open Staff Portal</a>
+            <a class="btn btn-blue" href="{% url 'dashboard:staff_home' %}">Open Staff Portal</a>
         {% endif %}
         <a class="btn btn-primary" href="{% url 'enquiries:loan_request' %}">New Loan Request</a>
         <a class="btn btn-outline" href="{% url 'documents:list' %}">Upload Document</a>
         <a class="btn btn-outline" href="{% url 'consultations:list' %}">Book Consultation</a>
     </div>
-</div>
+</section>
 
 <section class="grid-4">
-    <div class="kpi-card">
-        <p class="kpi-label">Loan Requests</p>
-        <p class="kpi-value num">{{ stats.loan_requests_count }}</p>
-        <p class="kpi-sub">{{ stats.pre_approved_count }} pre-approved</p>
+    <div class="kpi-card kpi-blue">
+        <div>
+            <p class="kpi-label">Loan Requests</p>
+            <p class="kpi-value num">{{ stats.loan_requests_count }}</p>
+            <p class="kpi-sub">{{ stats.pre_approved_count }} pre-approved</p>
+        </div>
+        <span class="tile-icon tile-blue" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        </span>
     </div>
-    <div class="kpi-card kpi-card-navy">
-        <p class="kpi-label">Uploaded Documents</p>
-        <p class="kpi-value num">{{ stats.documents_count }}</p>
-        <p class="kpi-sub">{{ stats.verified_documents_count }} verified</p>
+    <div class="kpi-card kpi-indigo">
+        <div>
+            <p class="kpi-label">Uploaded Documents</p>
+            <p class="kpi-value num">{{ stats.documents_count }}</p>
+            <p class="kpi-sub">{{ stats.verified_documents_count }} verified</p>
+        </div>
+        <span class="tile-icon tile-indigo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
     </div>
-    <div class="kpi-card">
-        <p class="kpi-label">Consultations</p>
-        <p class="kpi-value num">{{ stats.consultations_count }}</p>
-        <p class="kpi-sub">{{ stats.upcoming_consultations_count }} upcoming</p>
+    <div class="kpi-card kpi-amber">
+        <div>
+            <p class="kpi-label">Consultations</p>
+            <p class="kpi-value num">{{ stats.consultations_count }}</p>
+            <p class="kpi-sub">{{ stats.upcoming_consultations_count }} upcoming</p>
+        </div>
+        <span class="tile-icon tile-amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
     </div>
-    <div class="kpi-card kpi-card-navy">
-        <p class="kpi-label">Saved EMI Plans</p>
-        <p class="kpi-value num">{{ stats.saved_emis_count }}</p>
-        <p class="kpi-sub">{{ stats.enquiries_count }} tracked enquiries</p>
+    <div class="kpi-card kpi-teal">
+        <div>
+            <p class="kpi-label">Saved EMI Plans</p>
+            <p class="kpi-value num">{{ stats.saved_emis_count }}</p>
+            <p class="kpi-sub">{{ stats.enquiries_count }} tracked enquiries</p>
+        </div>
+        <span class="tile-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>
+        </span>
     </div>
 </section>
 
 <div class="grid-2 section-block">
-    <section class="card">
+    <section class="card card-accent-blue">
         <div class="section-heading" style="margin-bottom:0.85rem;">
             <h2 class="card-title mb-0">Recent Loan Requests</h2>
             <a href="{% url 'enquiries:my_requests' %}">View All &rarr;</a>
@@ -75,7 +96,7 @@
         {% endif %}
     </section>
 
-    <section class="card">
+    <section class="card card-accent-indigo">
         <div class="section-heading" style="margin-bottom:0.85rem;">
             <h2 class="card-title mb-0">Recent Uploaded Documents</h2>
             <a href="{% url 'documents:list' %}">Manage Vault &rarr;</a>
@@ -110,7 +131,7 @@
 </div>
 
 <div class="grid-2 section-block">
-    <section class="card">
+    <section class="card card-accent-amber">
         <div class="section-heading" style="margin-bottom:0.85rem;">
             <h2 class="card-title mb-0">Upcoming Consultations</h2>
             <a href="{% url 'consultations:list' %}">Manage &rarr;</a>
@@ -143,7 +164,7 @@
         {% endif %}
     </section>
 
-    <section class="card">
+    <section class="card card-accent-teal">
         <div class="section-heading" style="margin-bottom:0.85rem;">
             <h2 class="card-title mb-0">Saved EMI Calculations</h2>
             <a href="{% url 'mortgages:calculator' %}">EMI Calculator &rarr;</a>

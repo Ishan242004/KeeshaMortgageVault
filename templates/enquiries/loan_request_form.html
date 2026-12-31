@@ -3,16 +3,19 @@
 {% block title %}Submit Loan Request | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
+        <span class="banner-eyebrow">Loan Application</span>
         <h1>Submit a Loan Request</h1>
-        <p class="page-subtitle">Choose a mortgage plan and enter your financing details. After submitting, you can attach supporting documents.</p>
+        <p>Choose a mortgage plan and enter your financing details. After submitting, you can attach supporting documents.</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'enquiries:my_requests' %}">My Loan Requests</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'enquiries:my_requests' %}">My Loan Requests</a>
+    </div>
+</section>
 
 <div class="split-layout">
-    <section class="card">
+    <section class="card card-accent-blue">
         <h2 class="card-title">Loan Request Details</h2>
         <form method="post" class="form-stack" novalidate>
             {% csrf_token %}
@@ -22,19 +25,19 @@
     </section>
 
     <aside class="form-stack">
-        <section class="card">
+        <section class="card card-accent-teal">
             <h2 class="card-title">What Happens Next?</h2>
-            <ol style="padding-left:1.2rem; margin:0; color:var(--muted);">
+            <ol class="text-muted mb-0" style="padding-left:1.2rem;">
                 <li>Your request receives a unique reference code (e.g., <code>KMV-REQ-0001</code>).</li>
                 <li>Upload your ID, income proof, and property documents under <a href="{% url 'documents:list' %}">Documents</a>.</li>
                 <li>Optionally book a consultation to review eligibility and repayment terms.</li>
                 <li>Track status updates and advisor remarks directly in your dashboard.</li>
             </ol>
         </section>
-        <section class="card">
+        <section class="card card-accent-indigo">
             <h2 class="card-title">Need an Estimate First?</h2>
-            <p style="color:var(--muted); margin-top:0;">Use the EMI Calculator to test different loan amounts and tenures.</p>
-            <a class="btn btn-outline btn-block" href="{% url 'mortgages:calculator' %}">Open EMI Calculator</a>
+            <p class="text-muted mt-0">Use the EMI Calculator to test different loan amounts and tenures.</p>
+            <a class="btn btn-blue btn-block" href="{% url 'mortgages:calculator' %}">Open EMI Calculator</a>
         </section>
     </aside>
 </div>

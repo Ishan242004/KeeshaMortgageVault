@@ -3,12 +3,13 @@
 {% block title %}Enquiry Management | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Enquiry Management</h1>
-        <p class="page-subtitle">Respond to visitor and customer mortgage enquiries.</p>
+        <p>Respond to visitor and customer mortgage enquiries.</p>
     </div>
-</div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
@@ -21,7 +22,7 @@
     </div>
 </div>
 
-<section class="card">
+<section class="card card-accent-blue">
     {% if enquiries %}
         <div class="table-wrap">
             <table class="data-table">
@@ -38,7 +39,7 @@
                     {% for item in enquiries %}
                         <tr>
                             <td><strong>{{ item.subject }}</strong></td>
-                            <td>{{ item.name }}<br><small style="color:var(--muted);">{{ item.email }}</small></td>
+                            <td>{{ item.name }}<br><small class="text-muted">{{ item.email }}</small></td>
                             <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
                             <td>{{ item.created_at|date:"M d, Y" }}</td>
                             <td><a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_enquiry_update' item.pk %}">Reply</a></td>

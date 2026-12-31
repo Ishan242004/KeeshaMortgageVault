@@ -3,17 +3,20 @@
 {% block title %}Manage Loan Options | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-teal">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Loan &amp; Mortgage Options Management</h1>
-        <p class="page-subtitle">Create, update, feature, or deactivate published mortgage plans.</p>
+        <p>Create, update, feature, or deactivate published mortgage plans.</p>
     </div>
-    <a class="btn btn-primary" href="{% url 'dashboard:staff_mortgage_create' %}">+ Add Loan Option</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-primary" href="{% url 'dashboard:staff_mortgage_create' %}">+ Add Loan Option</a>
+    </div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
-<section class="card">
+<section class="card card-accent-teal">
     {% if loans %}
         <div class="table-wrap">
             <table class="data-table">

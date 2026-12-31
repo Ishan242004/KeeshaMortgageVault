@@ -3,12 +3,13 @@
 {% block title %}Manage Loan Requests | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Loan Request Management</h1>
-        <p class="page-subtitle">Filter and update customer mortgage/loan requests.</p>
+        <p>Filter and update customer mortgage and loan requests.</p>
     </div>
-</div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
@@ -21,7 +22,7 @@
     </div>
 </div>
 
-<section class="card">
+<section class="card card-accent-blue">
     {% if loan_requests %}
         <div class="table-wrap">
             <table class="data-table">

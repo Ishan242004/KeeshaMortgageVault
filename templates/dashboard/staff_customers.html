@@ -3,20 +3,21 @@
 {% block title %}Customer Management | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-navy">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Customer Management</h1>
-        <p class="page-subtitle">Search registered customers and view their loan request, document, and consultation activity.</p>
+        <p>Search registered customers and view their loan request, document, and consultation activity.</p>
     </div>
     <form class="search-form" method="get">
         <input class="search-input" type="search" name="q" value="{{ search_query }}" placeholder="Search customers...">
-        <button type="submit" class="btn btn-navy btn-sm">Search</button>
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
     </form>
-</div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
-<section class="card">
+<section class="card card-accent-navy">
     {% if customers %}
         <div class="table-wrap">
             <table class="data-table">
@@ -34,7 +35,7 @@
                 <tbody>
                     {% for cust in customers %}
                         <tr>
-                            <td><strong>{{ cust.get_full_name|default:cust.username }}</strong><br><small style="color:var(--muted);">@{{ cust.username }}</small></td>
+                            <td><strong>{{ cust.get_full_name|default:cust.username }}</strong><br><small class="text-muted">@{{ cust.username }}</small></td>
                             <td>{{ cust.email|default:"-" }}<br><small>{{ cust.profile.phone|default:"-" }}</small></td>
                             <td>{{ cust.profile.city|default:"-" }}</td>
                             <td class="num">{{ cust.loan_request_count }}</td>

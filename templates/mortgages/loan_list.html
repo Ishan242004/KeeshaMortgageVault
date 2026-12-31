@@ -3,13 +3,16 @@
 {% block title %}Loan Options | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-teal">
     <div>
+        <span class="banner-eyebrow">Financing Programs</span>
         <h1>Mortgage &amp; Loan Options</h1>
-        <p class="page-subtitle">Explore current loan plans, compare interest rates and tenure limits, and estimate your monthly EMI.</p>
+        <p>Explore active loan plans, compare interest rates and tenure limits, and calculate your monthly EMI.</p>
     </div>
-    <a class="btn btn-primary" href="{% url 'mortgages:calculator' %}">Open EMI Calculator</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-primary" href="{% url 'mortgages:calculator' %}">Open EMI Calculator</a>
+    </div>
+</section>
 
 <div class="filter-bar">
     <div class="pill-group" role="navigation" aria-label="Filter by loan category">
@@ -24,14 +27,14 @@
             <input type="hidden" name="category" value="{{ selected_category }}">
         {% endif %}
         <input class="search-input" type="search" name="q" value="{{ search_query }}" placeholder="Search loan plans..." aria-label="Search loan plans">
-        <button type="submit" class="btn btn-navy btn-sm">Search</button>
+        <button type="submit" class="btn btn-blue btn-sm">Search</button>
     </form>
 </div>
 
 {% if loans %}
     <div class="grid-3">
         {% for loan in loans %}
-            <article class="card card-hover loan-card">
+            <article class="card card-hover loan-card cat-{{ loan.category }}">
                 <div>
                     <div class="loan-card-top">
                         <span class="loan-rate-pill num">{{ loan.interest_rate }}% APR</span>

@@ -3,18 +3,21 @@
 {% block title %}EMI Calculator | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-teal">
     <div>
+        <span class="banner-eyebrow">Interactive Planning</span>
         <h1>Mortgage EMI Calculator</h1>
-        <p class="page-subtitle">Estimate your monthly EMI, principal-to-interest ratio, and yearly amortization schedule.</p>
+        <p>Estimate your monthly EMI, principal-to-interest ratio, and yearly amortization schedule.</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
+    </div>
+</section>
 
 {{ loan_presets|json_script:"loan-presets" }}
 
 <div class="split-layout" data-emi-calculator>
-    <section class="card">
+    <section class="card card-accent-blue">
         <h2 class="card-title">Loan Parameters</h2>
         <form method="post" class="form-stack" novalidate>
             {% csrf_token %}
@@ -93,7 +96,7 @@
             </div>
         </section>
 
-        <section class="card">
+        <section class="card card-accent-teal">
             <h2 class="card-title">Principal vs. Interest Breakdown</h2>
             <div class="chart-row">
                 <div class="donut-wrap" aria-hidden="true">
@@ -130,7 +133,7 @@
 </div>
 
 {% if breakdown and breakdown.yearly_schedule %}
-<section class="section-block card">
+<section class="section-block card card-accent-navy">
     <h2 class="card-title">Yearly Amortization Schedule</h2>
     <div class="table-wrap">
         <table class="data-table">
@@ -158,7 +161,7 @@
 {% endif %}
 
 {% if user.is_authenticated %}
-<section class="section-block card">
+<section class="section-block card card-accent-indigo">
     <h2 class="card-title">Your Saved EMI Calculations</h2>
     {% if saved_calculations %}
         <div class="table-wrap">
@@ -184,7 +187,7 @@
                             <td>
                                 <div class="card-actions">
                                     <a class="btn btn-outline btn-sm" href="{% url 'enquiries:loan_request' %}?{% if item.loan_option %}loan={{ item.loan_option.slug }}&{% endif %}amount={{ item.loan_amount }}&tenure={{ item.tenure_years }}">Apply</a>
-                                    <form class="inline-form" method="post" action="{% url 'mortgages:delete_calculation' item.pk %}">
+                                    <form class="inline-form" method="post" action="{% url 'mortgages:delete_calculation' item.pk %}" data-confirm="Delete this saved EMI calculation?">
                                         {% csrf_token %}
                                         <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                     </form>

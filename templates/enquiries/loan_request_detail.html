@@ -3,20 +3,20 @@
 {% block title %}{{ loan_request.reference_code }} | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
-        <span class="badge badge-{{ loan_request.status }}">{{ loan_request.get_status_display }}</span>
-        <h1 style="margin-top:0.5rem;">Loan Request {{ loan_request.reference_code }}</h1>
-        <p class="page-subtitle">Submitted on {{ loan_request.created_at|date:"M d, Y H:i" }}</p>
+        <span class="banner-eyebrow">{{ loan_request.get_status_display }}</span>
+        <h1>Loan Request {{ loan_request.reference_code }}</h1>
+        <p>Submitted on {{ loan_request.created_at|date:"M d, Y H:i" }}</p>
     </div>
-    <div class="card-actions">
+    <div class="banner-actions">
         <a class="btn btn-primary" href="{% url 'documents:list' %}?loan_request={{ loan_request.pk }}">Upload Document for This Request</a>
         <a class="btn btn-outline" href="{% url 'enquiries:my_requests' %}">All My Requests</a>
     </div>
-</div>
+</section>
 
 <div class="grid-2">
-    <section class="card">
+    <section class="card card-accent-blue">
         <h2 class="card-title">Request Summary</h2>
         <p><strong>Loan Plan:</strong> {{ loan_request.loan_option.name|default:"-" }}</p>
         <p><strong>Requested Amount:</strong> <span class="num">${{ loan_request.requested_amount|floatformat:2 }}</span></p>
@@ -28,16 +28,16 @@
             <p><strong>Estimated Property Value:</strong> <span class="num">${{ loan_request.property_value|floatformat:2 }}</span></p>
         {% endif %}
         {% if loan_request.notes %}
-            <p style="margin-bottom:0;"><strong>Your Notes:</strong> {{ loan_request.notes }}</p>
+            <p class="mb-0"><strong>Your Notes:</strong> {{ loan_request.notes }}</p>
         {% endif %}
     </section>
 
-    <section class="card">
+    <section class="card card-accent-teal">
         <h2 class="card-title">Advisor Review Remarks</h2>
         {% if loan_request.staff_remarks %}
             <p>{{ loan_request.staff_remarks }}</p>
         {% else %}
-            <p style="color:var(--muted);">No advisor remarks yet. Our team will update your status once review begins.</p>
+            <p class="text-muted">No advisor remarks yet. Our team will update your status once review begins.</p>
         {% endif %}
         <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
         <h3 class="card-title">Attached Documents ({{ documents|length }})</h3>
@@ -52,7 +52,7 @@
                 {% endfor %}
             </ul>
         {% else %}
-            <p style="color:var(--muted); margin-bottom:0;">No documents attached to this loan request yet.</p>
+            <p class="text-muted mb-0">No documents attached to this loan request yet.</p>
         {% endif %}
     </section>
 </div>

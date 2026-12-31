@@ -3,17 +3,20 @@
 {% block title %}{% if is_create %}Add Loan Option{% else %}Edit {{ loan.name }}{% endif %} | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-teal">
     <div>
+        <span class="banner-eyebrow">Loan Catalog</span>
         <h1>{% if is_create %}Add New Loan Option{% else %}Edit {{ loan.name }}{% endif %}</h1>
-        <p class="page-subtitle">Configure interest rates, amount bounds, tenure limits, and eligibility guidance.</p>
+        <p>Configure interest rates, amount bounds, tenure limits, and eligibility guidance.</p>
     </div>
-    <a class="btn btn-outline" href="{% url 'dashboard:staff_mortgages' %}">Back to Loan Options</a>
-</div>
+    <div class="banner-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:staff_mortgages' %}">Back to Loan Options</a>
+    </div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
-<section class="card" style="max-width:48rem;">
+<section class="card card-accent-teal" style="max-width:48rem;">
     <form method="post" class="form-stack" novalidate>
         {% csrf_token %}
         {% include "includes/form_fields.html" with form=form %}

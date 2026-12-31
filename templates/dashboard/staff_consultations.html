@@ -3,12 +3,13 @@
 {% block title %}Consultation Management | Staff Portal{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-amber">
     <div>
+        <span class="banner-eyebrow">Staff Portal</span>
         <h1>Consultation Management</h1>
-        <p class="page-subtitle">Confirm bookings, assign mortgage advisors, and add scheduling notes.</p>
+        <p>Confirm bookings, assign mortgage advisors, and add scheduling notes.</p>
     </div>
-</div>
+</section>
 
 {% include "dashboard/_staff_nav.html" %}
 
@@ -21,7 +22,7 @@
     </div>
 </div>
 
-<section class="card">
+<section class="card card-accent-amber">
     {% if consultations %}
         <div class="table-wrap">
             <table class="data-table">

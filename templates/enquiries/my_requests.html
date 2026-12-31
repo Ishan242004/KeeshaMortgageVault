@@ -3,18 +3,19 @@
 {% block title %}My Loan Requests &amp; Enquiries | KeeshaMortgageVault{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<section class="page-banner banner-blue">
     <div>
+        <span class="banner-eyebrow">Customer Tracking</span>
         <h1>My Loan Requests &amp; Enquiries</h1>
-        <p class="page-subtitle">Track the status of your submitted loan requests and advisor responses to your enquiries.</p>
+        <p>Track the status of your submitted loan requests and advisor responses to your enquiries.</p>
     </div>
-    <div class="card-actions">
+    <div class="banner-actions">
         <a class="btn btn-primary" href="{% url 'enquiries:loan_request' %}">New Loan Request</a>
         <a class="btn btn-outline" href="{% url 'enquiries:contact' %}">New Enquiry</a>
     </div>
-</div>
+</section>
 
-<section class="card">
+<section class="card card-accent-blue">
     <h2 class="card-title">Submitted Loan Requests</h2>
     {% if loan_requests %}
         <div class="table-wrap">
@@ -50,7 +51,7 @@
     {% endif %}
 </section>
 
-<section class="section-block card">
+<section class="section-block card card-accent-indigo">
     <h2 class="card-title">Your Enquiries</h2>
     {% if enquiries %}
         <div class="table-wrap">
@@ -66,7 +67,7 @@
                 <tbody>
                     {% for enq in enquiries %}
                         <tr>
-                            <td><strong>{{ enq.subject }}</strong><br><small style="color:var(--muted);">{{ enq.message|truncatewords:14 }}</small></td>
+                            <td><strong>{{ enq.subject }}</strong><br><small class="text-muted">{{ enq.message|truncatewords:14 }}</small></td>
                             <td><span class="badge badge-{{ enq.status }}">{{ enq.get_status_display }}</span></td>
                             <td>{{ enq.admin_reply|default:"Awaiting response" }}</td>
                             <td>{{ enq.created_at|date:"M d, Y" }}</td>
