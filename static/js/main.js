@@ -45,6 +45,70 @@
         });
     });
 
+    // Password show/hide toggles on auth forms
+    document.querySelectorAll("input[type='password']").forEach(function (input) {
+        if (!input.parentElement || input.parentElement.classList.contains("password-field-wrap")) {
+            return;
+        }
+        const wrapper = document.createElement("div");
+        wrapper.className = "password-field-wrap";
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "password-toggle-btn";
+        toggleBtn.textContent = "Show";
+        toggleBtn.setAttribute("aria-label", "Toggle password visibility");
+        toggleBtn.addEventListener("click", function () {
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            toggleBtn.textContent = show ? "Hide" : "Show";
+        });
+        wrapper.appendChild(toggleBtn);
+    });
+
+    // Document upload client-side preview & size/extension feedback
+    document.querySelectorAll("input[type='file']").forEach(function (fileInput) {
+        const preview = document.createElement("div");
+        preview.className = "file-preview-pill";
+        fileInput.insertAdjacentElement("afterend", preview);
+
+        fileInput.addEventListener("change", function () {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                preview.className = "file-preview-pill";
+                preview.textContent = "";
+                return;
+            }
+            const ext = file.name.includes(".") ? "." + file.name.split(".").pop().toLowerCase() : "";
+            const allowed = [".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"];
+            const sizeMb = file.size / (1024 * 1024);
+            const sizeText = sizeMb >= 1 ? sizeMb.toFixed(2) + " MB" : Math.max(1, Math.round(file.size / 1024)) + " KB";
+
+            if (!allowed.includes(ext)) {
+                preview.className = "file-preview-pill is-visible is-invalid";
+                preview.textContent = file.name + " (" + sizeText + ") - Unsupported file type.";
+            } else if (file.size > 5 * 1024 * 1024) {
+                preview.className = "file-preview-pill is-visible is-invalid";
+                preview.textContent = file.name + " (" + sizeText + ") - Exceeds 5 MB limit.";
+            } else {
+                preview.className = "file-preview-pill is-visible";
+                preview.textContent = "Selected: " + file.name + " (" + sizeText + ")";
+            }
+        });
+    });
+
+    // Confirmation dialog on destructive form actions
+    document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+            const msg = form.getAttribute("data-confirm");
+            if (msg && !window.confirm(msg)) {
+                event.preventDefault();
+            }
+        });
+    });
+
     function formatCurrency(val) {
         return "$" + Number(val).toLocaleString("en-US", {
             minimumFractionDigits: 2,

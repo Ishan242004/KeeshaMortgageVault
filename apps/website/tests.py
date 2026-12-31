@@ -38,7 +38,9 @@ class WebsiteAndSetupTests(TestCase):
 
     def test_static_assets_are_findable(self):
         self.assertIsNotNone(finders.find('css/style.css'))
+        self.assertIsNotNone(finders.find('css/home.css'))
         self.assertIsNotNone(finders.find('js/main.js'))
+        self.assertIsNotNone(finders.find('js/home.js'))
 
     def test_sqlite_database_connection_works(self):
         connection.ensure_connection()
@@ -55,7 +57,9 @@ class WebsiteAndSetupTests(TestCase):
         self.assertTemplateUsed(resp, 'website/home.html')
         self.assertContains(resp, 'Home Purchase Fixed Mortgage')
         self.assertContains(resp, 'css/style.css')
+        self.assertContains(resp, 'css/home.css')
         self.assertContains(resp, 'js/main.js')
+        self.assertContains(resp, 'js/home.js')
 
         about_resp = self.client.get(reverse('website:about'))
         self.assertEqual(about_resp.status_code, 200)

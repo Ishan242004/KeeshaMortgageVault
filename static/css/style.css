@@ -983,6 +983,55 @@ a:hover {
     cursor: pointer;
 }
 
+.password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field-wrap input {
+    padding-right: 4.5rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.5rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.55rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+}
+
+.file-preview-pill {
+    margin-top: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--teal-soft);
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: none;
+}
+
+.file-preview-pill.is-visible {
+    display: block;
+}
+
+.file-preview-pill.is-invalid {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+}
+
 .checkbox-row input[type="checkbox"] {
     width: 1.05rem;
     height: 1.05rem;

@@ -1,0 +1,56 @@
+/* Homepage-specific styling, preset pills, and scroll reveal animations */
+
+.hero-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+}
+
+.hero-preset-btn {
+    border: 1px solid var(--border);
+    background-color: var(--surface-subtle);
+    color: var(--navy);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-preset-btn:hover,
+.hero-preset-btn.is-active {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+}
+
+.loan-card-title {
+    margin-top: 0.85rem;
+}
+
+.cta-banner-actions {
+    margin-top: 0;
+}
+
+/* Subtle progressive scroll-reveal animation */
+.js-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

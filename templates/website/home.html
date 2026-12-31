@@ -1,6 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home | KeeshaMortgageVault{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -42,14 +47,20 @@
             <a class="btn btn-outline btn-sm" href="{% url 'mortgages:calculator' %}">Full Schedule</a>
         </div>
 
+        <div class="hero-preset-bar" role="group" aria-label="Quick interest rate presets">
+            <button type="button" class="hero-preset-btn is-active" data-hero-preset data-rate="6.15">Home Purchase 6.15%</button>
+            <button type="button" class="hero-preset-btn" data-hero-preset data-rate="5.85">First-Time 5.85%</button>
+            <button type="button" class="hero-preset-btn" data-hero-preset data-rate="5.95">Refinance 5.95%</button>
+        </div>
+
         <div class="hero-calc-result">
             <div>
                 <span class="hero-calc-result-label">Estimated Monthly EMI</span>
-                <span class="hero-calc-result-emi num" data-hero-output="monthly">$1,648.13</span>
+                <span class="hero-calc-result-emi num" data-hero-output="monthly">$1,812.74</span>
             </div>
             <div class="hero-calc-sub">
-                <div>Interest: <strong class="num" data-hero-output="interest">$145,550.25</strong></div>
-                <div>Total: <strong class="num" data-hero-output="total">$395,550.25</strong></div>
+                <div>Interest: <strong class="num" data-hero-output="interest">$185,057.33</strong></div>
+                <div>Total: <strong class="num" data-hero-output="total">$435,057.33</strong></div>
             </div>
         </div>
 
@@ -85,7 +96,7 @@
     </aside>
 </section>
 
-<section class="section-block">
+<section class="section-block" data-reveal>
     <div class="section-heading">
         <div>
             <h2>Browse by Loan Category</h2>
@@ -110,7 +121,7 @@
     </div>
 </section>
 
-<section class="section-block">
+<section class="section-block" data-reveal>
     <div class="section-heading">
         <div>
             <h2>Featured Mortgage &amp; Loan Plans</h2>
@@ -128,7 +139,7 @@
                             <span class="loan-rate-pill num">{{ loan.interest_rate }}% APR</span>
                             <span class="loan-category-label">{{ loan.get_category_display }}</span>
                         </div>
-                        <h3 class="card-title" style="margin-top:0.85rem;">{{ loan.name }}</h3>
+                        <h3 class="card-title loan-card-title">{{ loan.name }}</h3>
                         <p class="text-muted mt-0 mb-0">{{ loan.short_description }}</p>
                     </div>
                     <div class="loan-specs">
@@ -153,7 +164,7 @@
     {% endif %}
 </section>
 
-<section class="section-block">
+<section class="section-block" data-reveal>
     <div class="section-heading">
         <div>
             <h2>How KeeshaMortgageVault Works</h2>
@@ -193,7 +204,7 @@
     </div>
 </section>
 
-<section class="section-block">
+<section class="section-block" data-reveal>
     <div class="section-heading">
         <div>
             <h2>Frequently Asked Questions</h2>
@@ -226,14 +237,18 @@
     </div>
 </section>
 
-<section class="section-block cta-banner">
+<section class="section-block cta-banner" data-reveal>
     <div>
         <h2>Ready to take the next step toward your mortgage?</h2>
         <p>Speak with a specialist via consultation or submit a general enquiry with our team.</p>
     </div>
-    <div class="card-actions" style="margin-top:0;">
+    <div class="card-actions cta-banner-actions">
         <a class="btn btn-outline" href="{% url 'enquiries:contact' %}">Send Enquiry</a>
         <a class="btn btn-primary" href="{% url 'consultations:list' %}">Book Consultation</a>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/home.js' %}" defer></script>
 {% endblock %}

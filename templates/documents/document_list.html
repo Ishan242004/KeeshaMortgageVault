@@ -58,7 +58,7 @@
                                     <div class="card-actions">
                                         <a class="btn btn-outline btn-sm" href="{% url 'documents:download' doc.pk %}">Download</a>
                                         {% if doc.status != 'verified' %}
-                                            <form class="inline-form" method="post" action="{% url 'documents:delete' doc.pk %}">
+                                            <form class="inline-form" method="post" action="{% url 'documents:delete' doc.pk %}" data-confirm="Remove this document from your vault?">
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                             </form>
