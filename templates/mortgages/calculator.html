@@ -7,7 +7,7 @@
     <div>
         <span class="banner-eyebrow">Interactive Planning</span>
         <h1>Mortgage EMI Calculator</h1>
-        <p>Estimate your monthly EMI, principal-to-interest ratio, and yearly amortization schedule.</p>
+        <p>Enter your loan amount, annual interest rate, and tenure to view your monthly EMI and yearly amortization schedule.</p>
     </div>
     <div class="banner-actions">
         <a class="btn btn-outline" href="{% url 'mortgages:list' %}">Browse Loan Options</a>
@@ -38,7 +38,7 @@
                 {% endif %}
             </div>
 
-            <div class="field-group">
+            <div class="field-group {% if form.loan_amount.errors %}has-error{% endif %}">
                 <label for="{{ form.loan_amount.id_for_label }}">Loan Amount ($)</label>
                 {{ form.loan_amount }}
                 <input class="range-slider" type="range" min="10000" max="2000000" step="5000" data-slider-for="amount" aria-label="Loan amount slider">
@@ -47,16 +47,16 @@
                 {% endif %}
             </div>
 
-            <div class="field-group">
+            <div class="field-group {% if form.annual_interest_rate.errors %}has-error{% endif %}">
                 <label for="{{ form.annual_interest_rate.id_for_label }}">Annual Interest Rate (%)</label>
                 {{ form.annual_interest_rate }}
-                <input class="range-slider" type="range" min="1" max="20" step="0.05" data-slider-for="rate" aria-label="Interest rate slider">
+                <input class="range-slider" type="range" min="0" max="20" step="0.05" data-slider-for="rate" aria-label="Interest rate slider">
                 {% if form.annual_interest_rate.errors %}
                     <ul class="field-errors">{% for e in form.annual_interest_rate.errors %}<li>{{ e }}</li>{% endfor %}</ul>
                 {% endif %}
             </div>
 
-            <div class="field-group">
+            <div class="field-group {% if form.tenure_years.errors %}has-error{% endif %}">
                 <label for="{{ form.tenure_years.id_for_label }}">Loan Tenure (Years)</label>
                 {{ form.tenure_years }}
                 <input class="range-slider" type="range" min="1" max="40" step="1" data-slider-for="tenure" aria-label="Loan tenure slider">
@@ -78,20 +78,20 @@
         <section class="emi-highlight-box" aria-live="polite">
             <p class="emi-highlight-label">Estimated Monthly EMI</p>
             <p class="emi-highlight-value num" data-emi-output="monthly">
-                ${{ breakdown.monthly_emi|default:"0.00"|floatformat:2 }}
+                {% if breakdown %}${{ breakdown.monthly_emi|floatformat:2 }}{% else %}--{% endif %}
             </p>
             <div class="emi-summary-row">
                 <div class="emi-summary-item">
                     <span>Principal Amount</span>
-                    <strong class="num" data-emi-output="principal">${{ breakdown.loan_amount|default:"0.00"|floatformat:2 }}</strong>
+                    <strong class="num" data-emi-output="principal">{% if breakdown %}${{ breakdown.loan_amount|floatformat:2 }}{% else %}--{% endif %}</strong>
                 </div>
                 <div class="emi-summary-item">
                     <span>Total Interest</span>
-                    <strong class="num" data-emi-output="interest">${{ breakdown.total_interest|default:"0.00"|floatformat:2 }}</strong>
+                    <strong class="num" data-emi-output="interest">{% if breakdown %}${{ breakdown.total_interest|floatformat:2 }}{% else %}--{% endif %}</strong>
                 </div>
                 <div class="emi-summary-item">
                     <span>Total Payable</span>
-                    <strong class="num" data-emi-output="total">${{ breakdown.total_payable|default:"0.00"|floatformat:2 }}</strong>
+                    <strong class="num" data-emi-output="total">{% if breakdown %}${{ breakdown.total_payable|floatformat:2 }}{% else %}--{% endif %}</strong>
                 </div>
             </div>
         </section>
@@ -102,23 +102,23 @@
                 <div class="donut-wrap" aria-hidden="true">
                     <svg class="donut-svg" viewBox="0 0 128 128">
                         <circle cx="64" cy="64" r="52" fill="none" stroke="#f59e0b" stroke-width="16"></circle>
-                        <circle cx="64" cy="64" r="52" fill="none" stroke="#0d9488" stroke-width="16" stroke-dasharray="228 326.73" data-donut-principal></circle>
+                        <circle cx="64" cy="64" r="52" fill="none" stroke="#0d9488" stroke-width="16" stroke-dasharray="{% if breakdown %}228{% else %}0{% endif %} 326.73" data-donut-principal></circle>
                     </svg>
                     <div class="donut-center">
                         <div>
-                            <strong class="num" data-donut-center>{{ breakdown.principal_percentage|default:"70"|floatformat:0 }}%</strong>
+                            <strong class="num" data-donut-center>{% if breakdown %}{{ breakdown.principal_percentage|floatformat:0 }}%{% else %}--{% endif %}</strong>
                             <span>Principal</span>
                         </div>
                     </div>
                 </div>
                 <div style="flex:1; min-width:13rem;">
                     <div class="split-bar" aria-hidden="true">
-                        <div class="split-bar-principal" data-bar="principal" style="width: {{ breakdown.principal_percentage|default:70 }}%;"></div>
-                        <div class="split-bar-interest" data-bar="interest" style="width: {{ breakdown.interest_percentage|default:30 }}%;"></div>
+                        <div class="split-bar-principal" data-bar="principal" style="width: {% if breakdown %}{{ breakdown.principal_percentage }}{% else %}0{% endif %}%;"></div>
+                        <div class="split-bar-interest" data-bar="interest" style="width: {% if breakdown %}{{ breakdown.interest_percentage }}{% else %}0{% endif %}%;"></div>
                     </div>
                     <div class="legend-row">
-                        <span><span class="legend-dot" style="background-color:var(--teal);"></span><span data-emi-output="principal-pct">{{ breakdown.principal_percentage|default:"70.0" }}% Principal</span></span>
-                        <span><span class="legend-dot" style="background-color:var(--gold);"></span><span data-emi-output="interest-pct">{{ breakdown.interest_percentage|default:"30.0" }}% Interest</span></span>
+                        <span><span class="legend-dot" style="background-color:var(--teal);"></span><span data-emi-output="principal-pct">{% if breakdown %}{{ breakdown.principal_percentage }}% Principal{% else %}0% Principal{% endif %}</span></span>
+                        <span><span class="legend-dot" style="background-color:var(--gold);"></span><span data-emi-output="interest-pct">{% if breakdown %}{{ breakdown.interest_percentage }}% Interest{% else %}0% Interest{% endif %}</span></span>
                     </div>
                     <div class="card-actions" style="margin-top:1rem;">
                         <a class="btn btn-primary" data-apply-link data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">

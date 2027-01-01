@@ -1,18 +1,30 @@
 (function () {
     "use strict";
 
-    // Hero EMI preset buttons (Quickly switch between popular mortgage rates)
+    // Hero EMI preset buttons populated dynamically from database LoanOptions
     const heroCalc = document.querySelector("[data-hero-emi]");
     if (heroCalc) {
-        const rateSlider = heroCalc.querySelector("[data-hero-input='rate']");
+        const amountInput = heroCalc.querySelector("[data-hero-input='amount']");
+        const rateInput = heroCalc.querySelector("[data-hero-input='rate']");
+        const tenureInput = heroCalc.querySelector("[data-hero-input='tenure']");
         const presetButtons = heroCalc.querySelectorAll("[data-hero-preset]");
 
         presetButtons.forEach(function (btn) {
             btn.addEventListener("click", function () {
                 const rate = btn.getAttribute("data-rate");
-                if (rateSlider && rate) {
-                    rateSlider.value = rate;
-                    rateSlider.dispatchEvent(new Event("input", { bubbles: true }));
+                const amount = btn.getAttribute("data-amount");
+                const tenure = btn.getAttribute("data-tenure");
+                if (rateInput && rate) {
+                    rateInput.value = rate;
+                }
+                if (amountInput && amount && !amountInput.value) {
+                    amountInput.value = amount;
+                }
+                if (tenureInput && tenure && !tenureInput.value) {
+                    tenureInput.value = tenure;
+                }
+                if (rateInput) {
+                    rateInput.dispatchEvent(new Event("input", { bubbles: true }));
                 }
                 presetButtons.forEach(function (other) {
                     other.classList.toggle("is-active", other === btn);
@@ -20,11 +32,12 @@
             });
         });
 
-        if (rateSlider) {
-            rateSlider.addEventListener("input", function () {
-                const currentRate = parseFloat(rateSlider.value).toFixed(2);
+        if (rateInput) {
+            rateInput.addEventListener("input", function () {
+                const currentRate = parseFloat(rateInput.value);
                 presetButtons.forEach(function (btn) {
-                    btn.classList.toggle("is-active", btn.getAttribute("data-rate") === currentRate);
+                    const btnRate = parseFloat(btn.getAttribute("data-rate"));
+                    btn.classList.toggle("is-active", !isNaN(currentRate) && btnRate === currentRate);
                 });
             });
         }

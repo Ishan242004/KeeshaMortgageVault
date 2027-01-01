@@ -41,10 +41,10 @@ def loan_list_view(request):
 
 
 def loan_detail_view(request, slug):
-    """Display detailed mortgage terms, eligibility, documents, and an illustrative EMI."""
+    """Display detailed mortgage terms and an illustrative EMI derived from the product bounds."""
     loan = get_object_or_404(LoanOption, slug=slug, is_active=True)
-    sample_amount = max(loan.min_amount, min(loan.max_amount, Decimal('250000.00')))
-    sample_tenure = min(loan.max_tenure_years, max(loan.min_tenure_years, 20))
+    sample_amount = ((loan.min_amount + loan.max_amount) / Decimal('2')).quantize(Decimal('0.01'))
+    sample_tenure = max(loan.min_tenure_years, (loan.min_tenure_years + loan.max_tenure_years) // 2)
     sample_emi = calculate_emi(sample_amount, loan.interest_rate, sample_tenure)
 
     return render(
@@ -58,7 +58,7 @@ def loan_detail_view(request, slug):
 
 
 def emi_calculator_view(request):
-    """Interactive EMI calculator supporting live preview, server breakdown, and saving."""
+    """Interactive EMI calculator driven by user inputs or a selected database LoanOption."""
     active_loans = LoanOption.objects.filter(is_active=True)
     selected_loan = None
     loan_slug = request.GET.get('loan', '').strip()
@@ -66,15 +66,8 @@ def emi_calculator_view(request):
         selected_loan = active_loans.filter(slug=loan_slug).first()
 
     initial = {}
-    if selected_loan:
-        initial = {
-            'loan_option': selected_loan,
-            'loan_amount': max(selected_loan.min_amount, min(selected_loan.max_amount, Decimal('250000.00'))),
-            'annual_interest_rate': selected_loan.interest_rate,
-            'tenure_years': min(selected_loan.max_tenure_years, max(selected_loan.min_tenure_years, 20)),
-        }
-
     breakdown = None
+
     if request.method == 'POST':
         form = EMICalculatorForm(request.POST)
         if form.is_valid():
@@ -102,11 +95,26 @@ def emi_calculator_view(request):
                 )
                 messages.success(request, 'EMI calculation saved to your customer dashboard.')
     else:
+        if selected_loan:
+            initial_amount = (
+                (selected_loan.min_amount + selected_loan.max_amount) / Decimal('2')
+            ).quantize(Decimal('0.01'))
+            initial_tenure = max(
+                selected_loan.min_tenure_years,
+                (selected_loan.min_tenure_years + selected_loan.max_tenure_years) // 2,
+            )
+            initial = {
+                'loan_option': selected_loan,
+                'loan_amount': initial_amount,
+                'annual_interest_rate': selected_loan.interest_rate,
+                'tenure_years': initial_tenure,
+            }
+            breakdown = calculate_emi(
+                initial_amount,
+                selected_loan.interest_rate,
+                initial_tenure,
+            )
         form = EMICalculatorForm(initial=initial)
-        default_amount = initial.get('loan_amount', Decimal('250000.00'))
-        default_rate = initial.get('annual_interest_rate', Decimal('6.25'))
-        default_tenure = initial.get('tenure_years', 20)
-        breakdown = calculate_emi(default_amount, default_rate, default_tenure)
 
     loan_presets = {
         str(loan.pk): {

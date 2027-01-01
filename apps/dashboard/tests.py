@@ -1,3 +1,4 @@
+from decimal import Decimal
 import tempfile
 
 from django.contrib.auth import get_user_model
@@ -31,7 +32,19 @@ class DashboardAndStaffPortalTests(TestCase):
             password='Password#123!',
             is_staff=True,
         )
-        self.loan = LoanOption.objects.first()
+        self.loan = LoanOption.objects.create(
+            name='Fixed Home Loan',
+            category='home_purchase',
+            short_description='Fixed residential loan.',
+            description='Fixed loan description.',
+            interest_rate=Decimal('6.10'),
+            min_amount=Decimal('50000.00'),
+            max_amount=Decimal('800000.00'),
+            min_tenure_years=5,
+            max_tenure_years=30,
+            eligibility_summary='Salaried or self-employed.',
+            required_documents_summary='ID and income documents.',
+        )
 
     def test_customer_dashboard_accessible_and_staff_portal_blocked_for_customers(self):
         self.client.force_login(self.customer)

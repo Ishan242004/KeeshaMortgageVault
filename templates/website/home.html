@@ -13,8 +13,13 @@
         <span class="hero-eyebrow">Smart Mortgage &amp; Loan Management</span>
         <h1>Clear Home Financing Built Around <span class="hero-highlight">Your Monthly Budget.</span></h1>
         <p class="hero-lead">
-            Compare {{ total_active_loans }} transparent mortgage programs, preview monthly EMIs live,
-            submit formal loan requests, upload verification files securely, and book advisor consultations.
+            {% if total_active_loans %}
+                Compare {{ total_active_loans }} active mortgage program{{ total_active_loans|pluralize }}, preview monthly EMIs live,
+                submit formal loan requests, upload verification files securely, and book advisor consultations.
+            {% else %}
+                Calculate monthly EMIs live, submit formal loan requests, upload verification files securely,
+                and book 1-on-1 consultations with mortgage advisors.
+            {% endif %}
         </p>
         <div class="hero-cta">
             <a class="btn btn-primary" href="{% url 'mortgages:list' %}">Explore Loan Options</a>
@@ -47,46 +52,80 @@
             <a class="btn btn-outline btn-sm" href="{% url 'mortgages:calculator' %}">Full Schedule</a>
         </div>
 
-        <div class="hero-preset-bar" role="group" aria-label="Quick interest rate presets">
-            <button type="button" class="hero-preset-btn is-active" data-hero-preset data-rate="6.15">Home Purchase 6.15%</button>
-            <button type="button" class="hero-preset-btn" data-hero-preset data-rate="5.85">First-Time 5.85%</button>
-            <button type="button" class="hero-preset-btn" data-hero-preset data-rate="5.95">Refinance 5.95%</button>
+        {% if hero_loans %}
+        <div class="hero-preset-bar" role="group" aria-label="Published loan product presets">
+            {% for loan in hero_loans %}
+                <button
+                    type="button"
+                    class="hero-preset-btn {% if forloop.first %}is-active{% endif %}"
+                    data-hero-preset
+                    data-rate="{{ loan.interest_rate }}"
+                    data-amount="{{ loan.min_amount }}"
+                    data-tenure="{{ loan.min_tenure_years }}"
+                    data-slug="{{ loan.slug }}"
+                >
+                    {{ loan.name }} ({{ loan.interest_rate }}%)
+                </button>
+            {% endfor %}
         </div>
+        {% endif %}
 
         <div class="hero-calc-result">
             <div>
                 <span class="hero-calc-result-label">Estimated Monthly EMI</span>
-                <span class="hero-calc-result-emi num" data-hero-output="monthly">$1,812.74</span>
+                <span class="hero-calc-result-emi num" data-hero-output="monthly">
+                    {% if hero_initial %}${{ hero_initial.monthly_emi|floatformat:2 }}{% else %}--{% endif %}
+                </span>
             </div>
             <div class="hero-calc-sub">
-                <div>Interest: <strong class="num" data-hero-output="interest">$185,057.33</strong></div>
-                <div>Total: <strong class="num" data-hero-output="total">$435,057.33</strong></div>
+                <div>Interest: <strong class="num" data-hero-output="interest">{% if hero_initial %}${{ hero_initial.total_interest|floatformat:2 }}{% else %}--{% endif %}</strong></div>
+                <div>Total: <strong class="num" data-hero-output="total">{% if hero_initial %}${{ hero_initial.total_payable|floatformat:2 }}{% else %}--{% endif %}</strong></div>
             </div>
         </div>
 
         <div class="hero-calc-controls">
-            <div>
-                <div class="slider-meta">
-                    <label for="hero-amount">Loan Amount</label>
-                    <span class="slider-value num" data-hero-label="amount">$250,000</span>
-                </div>
-                <input id="hero-amount" class="range-slider" type="range" min="25000" max="1500000" step="5000" value="250000" data-hero-input="amount">
+            <div class="field-group">
+                <label for="hero-amount">Loan Amount ($)</label>
+                <input
+                    id="hero-amount"
+                    type="number"
+                    min="1000"
+                    max="50000000"
+                    step="1000"
+                    placeholder="Enter loan amount"
+                    value="{% if hero_initial %}{{ hero_initial.loan_amount }}{% endif %}"
+                    data-hero-input="amount"
+                >
             </div>
 
-            <div>
-                <div class="slider-meta">
-                    <label for="hero-rate">Annual Interest Rate</label>
-                    <span class="slider-value num" data-hero-label="rate">6.15%</span>
+            <div class="field-grid-2">
+                <div class="field-group">
+                    <label for="hero-rate">Interest Rate (%)</label>
+                    <input
+                        id="hero-rate"
+                        type="number"
+                        min="0"
+                        max="40"
+                        step="0.05"
+                        placeholder="Annual %"
+                        value="{% if hero_initial %}{{ hero_initial.annual_interest_rate }}{% endif %}"
+                        data-hero-input="rate"
+                    >
                 </div>
-                <input id="hero-rate" class="range-slider" type="range" min="2" max="15" step="0.05" value="6.15" data-hero-input="rate">
-            </div>
 
-            <div>
-                <div class="slider-meta">
-                    <label for="hero-tenure">Repayment Tenure</label>
-                    <span class="slider-value num" data-hero-label="tenure">20 years</span>
+                <div class="field-group">
+                    <label for="hero-tenure">Tenure (Years)</label>
+                    <input
+                        id="hero-tenure"
+                        type="number"
+                        min="1"
+                        max="40"
+                        step="1"
+                        placeholder="Years"
+                        value="{% if hero_initial %}{{ hero_initial.tenure_years }}{% endif %}"
+                        data-hero-input="tenure"
+                    >
                 </div>
-                <input id="hero-tenure" class="range-slider" type="range" min="3" max="35" step="1" value="20" data-hero-input="tenure">
             </div>
 
             <a class="btn btn-primary btn-block" data-hero-apply data-base-href="{% url 'enquiries:loan_request' %}" href="{% url 'enquiries:loan_request' %}">
@@ -102,8 +141,8 @@
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </span>
         <div>
-            <strong class="num">{{ total_active_loans }} Active Plans</strong>
-            <span>Tailored property loans</span>
+            <strong class="num">{{ total_active_loans }} Active Plan{{ total_active_loans|pluralize }}</strong>
+            <span>{% if total_active_loans %}Published loan products{% else %}Ready for catalog setup{% endif %}</span>
         </div>
     </div>
     <div class="trust-stat">
@@ -164,7 +203,7 @@
     <div class="section-heading">
         <div>
             <h2>Featured Mortgage &amp; Loan Plans</h2>
-            <p>Competitive fixed-rate financing options with transparent processing fees and flexible tenures.</p>
+            <p>Published mortgage programs with transparent processing fees and flexible tenures.</p>
         </div>
         <a class="btn btn-blue btn-sm" href="{% url 'mortgages:list' %}">View All Plans</a>
     </div>
@@ -199,7 +238,14 @@
             {% endfor %}
         </div>
     {% else %}
-        <div class="empty-state">Loan options are currently being updated. Check back soon or contact an advisor.</div>
+        <div class="empty-state">
+            <p class="mt-0">No active loan plans have been published yet.</p>
+            {% if user.is_staff %}
+                <a class="btn btn-primary btn-sm" href="{% url 'dashboard:staff_mortgage_create' %}">+ Add First Loan Plan</a>
+            {% else %}
+                <a class="btn btn-outline btn-sm" href="{% url 'enquiries:contact' %}">Contact an Advisor</a>
+            {% endif %}
+        </div>
     {% endif %}
 </section>
 

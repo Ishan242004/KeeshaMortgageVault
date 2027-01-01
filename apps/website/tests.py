@@ -1,3 +1,4 @@
+from decimal import Decimal
 from pathlib import Path
 
 from django.apps import apps
@@ -7,9 +8,11 @@ from django.db import connection
 from django.test import TestCase
 from django.urls import resolve, reverse
 
+from apps.mortgages.models import LoanOption
+
 
 class WebsiteAndSetupTests(TestCase):
-    """Verify project structure, seeded public pages, static/media config, DB, and admin."""
+    """Verify project structure, dynamic public pages, static/media config, DB, and admin."""
 
     EXPECTED_LOCAL_APPS = {
         'website',
@@ -48,18 +51,40 @@ class WebsiteAndSetupTests(TestCase):
             cursor.execute('SELECT 1;')
             self.assertEqual(cursor.fetchone(), (1,))
 
-    def test_homepage_and_about_pages_render_featured_loans(self):
+    def test_homepage_starts_clean_without_dummy_data_and_renders_created_loans(self):
         home_url = reverse('website:home')
         self.assertEqual(resolve('/').view_name, 'website:home')
-        resp = self.client.get(home_url)
-        self.assertEqual(resp.status_code, 200)
-        self.assertTemplateUsed(resp, 'base.html')
-        self.assertTemplateUsed(resp, 'website/home.html')
-        self.assertContains(resp, 'Home Purchase Fixed Mortgage')
-        self.assertContains(resp, 'css/style.css')
-        self.assertContains(resp, 'css/home.css')
-        self.assertContains(resp, 'js/main.js')
-        self.assertContains(resp, 'js/home.js')
+
+        empty_resp = self.client.get(home_url)
+        self.assertEqual(empty_resp.status_code, 200)
+        self.assertTemplateUsed(empty_resp, 'base.html')
+        self.assertTemplateUsed(empty_resp, 'website/home.html')
+        self.assertContains(empty_resp, 'No active loan plans have been published yet.')
+        self.assertContains(empty_resp, 'css/style.css')
+        self.assertContains(empty_resp, 'css/home.css')
+        self.assertContains(empty_resp, 'js/main.js')
+        self.assertContains(empty_resp, 'js/home.js')
+
+        LoanOption.objects.create(
+            name='Standard Residential Mortgage',
+            category='home_purchase',
+            short_description='Fixed residential home loan.',
+            description='Full details for residential purchase.',
+            interest_rate=Decimal('6.40'),
+            min_amount=Decimal('50000.00'),
+            max_amount=Decimal('500000.00'),
+            min_tenure_years=5,
+            max_tenure_years=25,
+            eligibility_summary='Verified income required.',
+            required_documents_summary='ID and income proof.',
+            is_featured=True,
+            is_active=True,
+        )
+
+        populated_resp = self.client.get(home_url)
+        self.assertEqual(populated_resp.status_code, 200)
+        self.assertContains(populated_resp, 'Standard Residential Mortgage')
+        self.assertContains(populated_resp, '6.40%')
 
         about_resp = self.client.get(reverse('website:about'))
         self.assertEqual(about_resp.status_code, 200)

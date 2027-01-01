@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -12,6 +14,21 @@ User = get_user_model()
 class EnquiriesAndLoanRequestTests(TestCase):
     """Verify loan request submission, ownership isolation, and public/customer enquiries."""
 
+    def setUp(self):
+        self.loan = LoanOption.objects.create(
+            name='Home Purchase Loan',
+            category='home_purchase',
+            short_description='Residential purchase loan.',
+            description='Loan description.',
+            interest_rate=Decimal('6.20'),
+            min_amount=Decimal('50000.00'),
+            max_amount=Decimal('900000.00'),
+            min_tenure_years=5,
+            max_tenure_years=30,
+            eligibility_summary='Verified income.',
+            required_documents_summary='ID and salary proof.',
+        )
+
     def test_loan_request_submission_and_ownership_isolation(self):
         self.assertRedirects(
             self.client.get(reverse('enquiries:loan_request')),
@@ -20,13 +37,12 @@ class EnquiriesAndLoanRequestTests(TestCase):
 
         u1 = User.objects.create_user(username='req_u1', password='Password#123!')
         u2 = User.objects.create_user(username='req_u2', password='Password#123!')
-        loan = LoanOption.objects.first()
 
         self.client.force_login(u1)
         resp = self.client.post(
             reverse('enquiries:loan_request'),
             {
-                'loan_option': loan.pk,
+                'loan_option': self.loan.pk,
                 'requested_amount': '350000.00',
                 'preferred_tenure_years': 25,
                 'monthly_income': '8000.00',

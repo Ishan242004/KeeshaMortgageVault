@@ -15,21 +15,24 @@ class EMICalculatorForm(forms.Form):
         min_value=1000,
         max_value=50000000,
         decimal_places=2,
-        initial=250000,
-        widget=forms.NumberInput(attrs={'min': '1000', 'max': '50000000', 'step': '1000'}),
+        widget=forms.NumberInput(
+            attrs={'min': '1000', 'max': '50000000', 'step': '1000', 'placeholder': 'Enter loan amount'}
+        ),
     )
     annual_interest_rate = forms.DecimalField(
         min_value=0,
         max_value=40,
         decimal_places=2,
-        initial=6.25,
-        widget=forms.NumberInput(attrs={'min': '0', 'max': '40', 'step': '0.05'}),
+        widget=forms.NumberInput(
+            attrs={'min': '0', 'max': '40', 'step': '0.05', 'placeholder': 'Enter annual rate (%)'}
+        ),
     )
     tenure_years = forms.IntegerField(
         min_value=1,
         max_value=40,
-        initial=20,
-        widget=forms.NumberInput(attrs={'min': '1', 'max': '40', 'step': '1'}),
+        widget=forms.NumberInput(
+            attrs={'min': '1', 'max': '40', 'step': '1', 'placeholder': 'Enter tenure (years)'}
+        ),
     )
 
 

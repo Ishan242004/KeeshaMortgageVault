@@ -149,10 +149,6 @@
         const hRate = heroCalc.querySelector("[data-hero-input='rate']");
         const hTenure = heroCalc.querySelector("[data-hero-input='tenure']");
 
-        const hAmtLabel = heroCalc.querySelector("[data-hero-label='amount']");
-        const hRateLabel = heroCalc.querySelector("[data-hero-label='rate']");
-        const hTenureLabel = heroCalc.querySelector("[data-hero-label='tenure']");
-
         const hOutEmi = heroCalc.querySelector("[data-hero-output='monthly']");
         const hOutInterest = heroCalc.querySelector("[data-hero-output='interest']");
         const hOutTotal = heroCalc.querySelector("[data-hero-output='total']");
@@ -162,13 +158,13 @@
             const p = parseFloat(hAmt.value);
             const r = parseFloat(hRate.value);
             const y = parseInt(hTenure.value, 10);
-            if (isNaN(p) || isNaN(r) || isNaN(y) || p <= 0 || y <= 0) {
+            if (isNaN(p) || isNaN(r) || isNaN(y) || p <= 0 || r < 0 || y <= 0) {
+                if (hOutEmi) hOutEmi.textContent = "--";
+                if (hOutInterest) hOutInterest.textContent = "--";
+                if (hOutTotal) hOutTotal.textContent = "--";
                 return;
             }
             const res = computeEmiStats(p, r, y);
-            if (hAmtLabel) hAmtLabel.textContent = "$" + p.toLocaleString("en-US");
-            if (hRateLabel) hRateLabel.textContent = r.toFixed(2) + "%";
-            if (hTenureLabel) hTenureLabel.textContent = y + (y === 1 ? " year" : " years");
             if (hOutEmi) hOutEmi.textContent = formatCurrency(res.monthlyEmi);
             if (hOutInterest) hOutInterest.textContent = formatCurrency(res.totalInterest);
             if (hOutTotal) hOutTotal.textContent = formatCurrency(res.totalPayable);
@@ -266,7 +262,9 @@
 
     function bindSync(input, slider) {
         if (!input || !slider) return;
-        slider.value = input.value || slider.value;
+        if (input.value) {
+            slider.value = input.value;
+        }
         slider.addEventListener("input", function () {
             input.value = slider.value;
             recalculate();

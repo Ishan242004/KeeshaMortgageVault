@@ -11,7 +11,38 @@ User = get_user_model()
 
 
 class MortgagesAndEMITests(TestCase):
-    """Verify EMI calculation math, public loan catalog, and customer calculation saving."""
+    """Verify EMI calculation math, dynamic loan catalog, and customer calculation saving."""
+
+    def setUp(self):
+        self.loan = LoanOption.objects.create(
+            name='Home Purchase Loan',
+            category='home_purchase',
+            short_description='Fixed rate home purchase product.',
+            description='Home purchase loan overview.',
+            interest_rate=Decimal('6.00'),
+            min_amount=Decimal('50000.00'),
+            max_amount=Decimal('500000.00'),
+            min_tenure_years=5,
+            max_tenure_years=25,
+            eligibility_summary='Salaried or business income.',
+            required_documents_summary='ID and income proof.',
+            is_featured=True,
+            is_active=True,
+        )
+        self.refinance_loan = LoanOption.objects.create(
+            name='Refinance Plan',
+            category='refinance',
+            short_description='Refinance existing mortgage.',
+            description='Refinance overview.',
+            interest_rate=Decimal('5.75'),
+            min_amount=Decimal('40000.00'),
+            max_amount=Decimal('400000.00'),
+            min_tenure_years=3,
+            max_tenure_years=20,
+            eligibility_summary='12 months clean repayment.',
+            required_documents_summary='Current mortgage statement.',
+            is_active=True,
+        )
 
     def test_calculate_emi_standard_and_zero_interest(self):
         breakdown = calculate_emi(Decimal('200000'), Decimal('6.00'), 20)
@@ -28,24 +59,22 @@ class MortgagesAndEMITests(TestCase):
     def test_public_loan_list_and_detail_views(self):
         resp = self.client.get(reverse('mortgages:list'))
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, 'Home Purchase Fixed Mortgage')
+        self.assertContains(resp, self.loan.name)
 
         filtered = self.client.get(reverse('mortgages:list'), {'category': 'refinance'})
         self.assertEqual(filtered.status_code, 200)
-        self.assertContains(filtered, 'Smart Mortgage Refinance Plan')
-        self.assertNotContains(filtered, 'Commercial Property Mortgage')
+        self.assertContains(filtered, self.refinance_loan.name)
+        self.assertNotContains(filtered, self.loan.name)
 
-        loan = LoanOption.objects.first()
-        detail = self.client.get(reverse('mortgages:detail', args=[loan.slug]))
+        detail = self.client.get(reverse('mortgages:detail', args=[self.loan.slug]))
         self.assertEqual(detail.status_code, 200)
-        self.assertContains(detail, loan.name)
+        self.assertContains(detail, self.loan.name)
 
     def test_emi_calculator_save_requires_login_and_isolates_records(self):
-        loan = LoanOption.objects.first()
         anon_save = self.client.post(
             reverse('mortgages:calculator'),
             {
-                'loan_option': loan.pk,
+                'loan_option': self.loan.pk,
                 'loan_amount': '300000.00',
                 'annual_interest_rate': '6.00',
                 'tenure_years': 20,
@@ -62,7 +91,7 @@ class MortgagesAndEMITests(TestCase):
         save_resp = self.client.post(
             reverse('mortgages:calculator'),
             {
-                'loan_option': loan.pk,
+                'loan_option': self.loan.pk,
                 'loan_amount': '300000.00',
                 'annual_interest_rate': '6.00',
                 'tenure_years': 20,
